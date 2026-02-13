@@ -1,0 +1,39 @@
+pipeline {
+    agent any
+    stages {
+        stage('Checkout') {
+            steps {
+                git url: 'https://github.com/<company-url>/repo.git', branch: 'main'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh './build.sh'
+            }
+        }
+
+        stage('Test'){
+            steps {
+                sh './run-tests.sh'
+            }
+        }
+
+
+        stage('Deploy'){
+            steps {
+                sh './deploy.sh staging'
+            }
+        }
+    }
+
+    post {
+        junit 'reports/**/*.yml'
+        archiveArtifacts artifacts: 'build/libs/*.jar', fingerprint: true
+    }
+
+    success {
+        echo 'Build and deployment suceeded!'
+    }
+    failure 
+}
