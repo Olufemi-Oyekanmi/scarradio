@@ -16,7 +16,10 @@ h2{font-size:clamp(2.5rem,7.2vw,6rem)}h3{font-weight:700;font-stretch:112%;font-
 
 /* Top bar */
 .top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:24px;height:72px;padding-inline:var(--gap);background:#000}
-.logo img{width:56px;height:56px}
+.logo{display:block;flex:none}.logo-art{display:block;height:64px;width:auto;overflow:visible}
+.logo-bars rect{transform-box:fill-box;transform-origin:50% 50%;animation:logo calc(var(--t)*2.6) ease-in-out var(--d) infinite alternate}
+.is-playing .logo-bars rect{animation-name:logo-loud;animation-duration:var(--t)}
+@keyframes logo{from{transform:scaleY(1)}to{transform:scaleY(.68)}}@keyframes logo-loud{from{transform:scaleY(1.04)}to{transform:scaleY(.48)}}
 .top nav{display:flex;flex-wrap:wrap;gap:4px 28px;margin-left:auto}
 .top nav a{text-decoration:none;font-weight:600;padding:8px 0;border-bottom:3px solid transparent}
 .top nav a:hover,.top nav a[aria-current]{border-color:var(--show)}
@@ -42,7 +45,8 @@ h1{font-size:clamp(4rem,min(13vw,18.5vh),11.5rem);line-height:.84;text-shadow:0 
 .is-waiting .i-wait{display:block;width:38%;aspect-ratio:1;border:4px solid #000;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
 .playing{min-width:0;text-shadow:0 1px 12px rgba(40,0,4,.6)}.on-show{font-weight:600}
-.on-track{font-weight:800;font-stretch:112%;font-size:clamp(1.25rem,2.3vw,1.85rem);line-height:1.15;overflow-wrap:anywhere}.on-next{margin-top:6px}
+.on-track{font-weight:800;font-stretch:112%;font-size:clamp(1.25rem,2.3vw,1.85rem);line-height:1.15;overflow-wrap:anywhere}.on-next{margin-top:6px;transform-origin:0 50%;animation:pop 5s ease-out infinite}
+@keyframes pop{0%{opacity:0;transform:scale(.7)}6%{opacity:1;transform:scale(1.1)}10%,90%{opacity:1;transform:scale(1)}94%{opacity:1;transform:scale(1.06)}100%{opacity:0;transform:scale(.7)}}
 .changed{animation:swap .5s ease-out}@keyframes swap{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 .launch{margin-top:22px;background:none;border:2px solid #fff;padding:12px 20px;font-weight:700}.launch:hover{background:#fff;color:#000}
 
