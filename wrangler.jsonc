@@ -18,8 +18,8 @@
   ],
   "vars": {
     // Both stay blank until step 5 of the README. /metrics is locked until they are set.
-    "TEAM_DOMAIN": "",
-    "POLICY_AUD": "",
+    "TEAM_DOMAIN": "blue-field-0c4c.cloudflareaccess.com",
+    "POLICY_AUD": "b692819495c76a0b6426c81273a4ee5cb67458802b3523f1c360645430ef55d5",
     // How long visits are kept, in days.
     "RETENTION_DAYS": "395"
   },
