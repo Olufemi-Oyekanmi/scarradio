@@ -13,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "scarradio-metrics",
-      "database_id": "PASTE_DATABASE_ID_HERE"
+      "database_id": "05c35eb7-98c0-478d-871f-e4f21a0fe53c"
     }
   ],
   "vars": {
