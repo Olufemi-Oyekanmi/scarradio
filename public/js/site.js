@@ -245,7 +245,6 @@
   }
 
   if (season === 'christmas') {
-    $('#greeting').textContent = 'Merry Christmas from The Scar Radio'; $('#greeting').hidden = false;
     if (!calm) {
       var sky = document.createElement('canvas'); sky.id = 'snow'; sky.setAttribute('aria-hidden', 'true'); document.body.appendChild(sky);
       var flakes = []; for (i = 0; i < (innerWidth < 760 ? 26 : 60); i++) flakes.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.8, v: 22 + Math.random() * 42, s: Math.random() * 6 });
