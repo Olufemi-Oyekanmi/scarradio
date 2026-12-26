@@ -1,3199 +1,577 @@
-<!DOCTYPE html>
-<html class="no-js" lang="en">
- <head>
-  <script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1076014842681376">
-  </script>
-  <meta charset="utf-8"/>
-  <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
-  <meta content="The Scar Radio" property="og:title">
-   <meta content="https://thescarradio.com" property="og:url">
-    <meta content="The Scar Radio" property="og:description"/>
-    <meta content="https://thescarradio.com/imagestemplate/scar-icon.png" property="og:image">
-     <meta content="article" property="og:type"/>
-     <meta content="en_GB" property="og:locale"/>
-     <title>
-      The Scar Radio
-     </title>
-     <link href="/imagestemplate/Radio3.jpeg" rel="icon"/>
-     <link rel="preload" as="image" type="image/webp" href="/imagestemplate/hero.webp" media="(min-width:769px)"/>
-     <meta content="The Scar Radio" name="description"/>
-     <meta content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
-     <!-- icons -->
-     <link href="fonts/dripicons/webfont.css" rel="stylesheet" type="text/css"/>
-     <link href="fonts/qticons/qticons.css" rel="stylesheet" type="text/css"/>
-     <!-- slick slider -->
-     <link href="components/slick/slick.css" rel="stylesheet" type="text/css"/>
-     <!-- swipebox -->
-     <link href="components/swipebox/src/css/swipebox.min.css" rel="stylesheet" type="text/css"/>
-     <!-- QT 360 PLAYER component -->
-     <link href="components/soundmanager/templates/qtradio-player/css/flashblock.css" rel="stylesheet" type="text/css">
-      <link href="components/soundmanager/templates/qtradio-player/css/qt-360player-volume.css" rel="stylesheet" type="text/css">
-       <!-- Main css file -->
-       <link href="css/qt-main.css" rel="stylesheet"/>
-       <!-- INCLUDES THE CHOSEN FRAMEWORK VIA #IMPORT AND SASS -->
-       <!-- Custom typography settings and google fonts -->
-       <link href="css/qt-typography.css" rel="stylesheet"/>
-       <link href="https://fonts.cdnfonts.com/css/rockville-solid" rel="stylesheet"/>
-       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
-       <!-- Custom Css -->
-       <link href="css/custom.css" rel="stylesheet"/>
-       <!-- Animate Css -->
-       <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
-        <link crossorigin="anonymous" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" rel="stylesheet">
-         <style>
-          html, body {
-background: #1e5799; /* Old browsers */
-background: -moz-linear-gradient(top,  #1e5799 0%, #7db9e8 100%); /* FF3.6+ */
-background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#1e5799), color-stop(100%,#7db9e8)); /* Chrome,Safari4+ */
-background: -webkit-linear-gradient(top,  #1e5799 0%,#7db9e8 100%); /* Chrome10+,Safari5.1+ */
-background: -o-linear-gradient(top,  #1e5799 0%,#7db9e8 100%); /* Opera 11.10+ */
-background: -ms-linear-gradient(top,  #1e5799 0%,#7db9e8 100%); /* IE10+ */
-background: linear-gradient(to bottom,  #1e5799 0%,#7db9e8 100%); /* W3C */
-filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#1e5799', endColorstr='#7db9e8',GradientType=0 ); /* IE6-9 */
-min-height:100%;
-}
-         /* Circle border animation */
-.circle-border {
-    position: relative;
-    width: 100px; /* Adjust to control the size */
-    height: 100px;
-    border-radius: 50%;
-    overflow: visible;
-}
-.advertise-slideshow {
-    max-width: 300px; /* Default for mobile screens */
-}
-
-@media (min-width: 768px) { /* Adjust the breakpoint as needed for larger screens */
-    .advertise-slideshow {
-        max-width: 500px;
-    }
-}
-    .fade {
-        animation: fadeEffect 1s ease-in-out;
-    }
-
-    @keyframes fadeEffect {
-        from {opacity: 0;} 
-        to {opacity: 1;}
-    }
-
-    @keyframes marquee {
-        from {transform: translateX(100%);} 
-        to {transform: translateX(-100%);}
-    }
-/* Wave animation keyframes */
-@keyframes wave {
-    0% {
-        transform: scale(1);
-        opacity: 1;
-    }
-    100% {
-        transform: scale(2);
-        opacity: 0;
-    }
-}
-
-/* Animated wave circles */
-.circle-border::before,
-.circle-border::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: 5px solid #fc8811; /* Border color and thickness */
-    border-radius: 50%;
-    animation: wave 1.5s infinite ease-out;
-    opacity: 0;
-}
-
-/* Stagger the waves */
-.circle-border::after {
-    animation-delay: 0.75s;
-}
-/* Modal container */
-.modal {
-    display: none; /* Hidden by default */
-    position: fixed; 
-    z-index: 1000; /* Sits above other content */
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
-}
-
-/* Modal content */
-.modal-content {
-    position: relative;
-    margin: 15% auto; /* Centered */
-    padding: 20px;
-    background-color: white;
-    width: 80%;
-    max-width: 500px; /* Limits the max width */
-    border-radius: 8px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-}
-
-/* Close button */
-.close-button {
-    position: absolute;
-    top: 10px;
-    right: 15px;
-    color: #333;
-    font-size: 24px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.qt-header-bg {
-    background-image: url('imagestemplate/frame15.webp');
-    background-size: cover; /* Scales to cover the container on larger screens */
-    background-position: center;
-    background-repeat: no-repeat;
-    width: 100%;
-    height: auto;
-    min-height: 300px;
-}
- @media (max-width: 768px) {
-    .qt-header-bg {
-        background-size: contain; /* Rescales to fit entire image within the container */
-        background-position: center; /* Keeps the image centered */
-        min-height: 400px; /* Adjusts height if needed */
-        background-repeat: no-repeat; 
-    }
-}
-
-@keyframes flashPop {
-  0% { background-color: #030303; opacity: 1; transform: scale(1); }
-  50% { background-color: #fc8811; opacity: 0.8; transform: scale(1.2); }
-  100% { background-color: #030303; opacity: 1; transform: scale(1); }
-}
-
-.flash-pop a {
-  display: inline-block;
-  padding: 10px 15px;
-  color: white;
-  text-decoration: none;
-  border-radius: 5px;
-  animation: flashPop 1s infinite ease-in-out;
-}
-         </style>
-         <!--/* Christmas Snowflakes */-->
-<!--         <style>-->
-
-<!--.christmas-snowflakes {-->
-<!--    position: fixed;-->
-<!--    top: 0;-->
-<!--    left: 0;-->
-<!--    width: 100%;-->
-<!--    height: 100%;-->
-<!--    pointer-events: none;-->
-<!--    z-index: 9999;-->
-<!--    overflow: hidden;-->
-<!--}-->
-
-<!--.snowflake {-->
-<!--    position: absolute;-->
-<!--    top: -10px;-->
-<!--    color: white;-->
-<!--    font-size: 1em;-->
-<!--    user-select: none;-->
-<!--    cursor: default;-->
-<!--    animation-name: snowfall;-->
-<!--    animation-timing-function: linear;-->
-<!--    animation-iteration-count: infinite;-->
-<!--    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);-->
-<!--}-->
-
-<!--@keyframes snowfall {-->
-<!--    0% {-->
-<!--        transform: translateY(-10vh) rotate(0deg);-->
-<!--        opacity: 1;-->
-<!--    }-->
-<!--    100% {-->
-<!--        transform: translateY(110vh) rotate(360deg);-->
-<!--        opacity: 0.7;-->
-<!--    }-->
-<!--}-->
-
-<!--/* Christmas Trees in corners */-->
-<!--.christmas-tree {-->
-<!--    position: fixed;-->
-<!--    font-size: 3em;-->
-<!--    z-index: 10;-->
-<!--    animation: treeGlow 2s ease-in-out infinite;-->
-<!--    pointer-events: none;-->
-<!--}-->
-
-<!--.tree-left {-->
-<!--    bottom: 20px;-->
-<!--    left: 20px;-->
-<!--}-->
-
-<!--.tree-right {-->
-<!--    bottom: 20px;-->
-<!--    right: 20px;-->
-<!--}-->
-
-<!--@keyframes treeGlow {-->
-<!--    0%, 100% {-->
-<!--        filter: drop-shadow(0 0 10px #00ff00);-->
-<!--        transform: scale(1);-->
-<!--    }-->
-<!--    50% {-->
-<!--        filter: drop-shadow(0 0 20px #ff0000);-->
-<!--        transform: scale(1.05);-->
-<!--    }-->
-<!--}-->
-<!--</style>-->
-
-        </link>
-       </link>
-      </link>
-     </link>
-    </meta>
-   </meta>
-  </meta>
- <style>
-#maincontent > .qt-pageheader > .qt-header-bg {
-  background: #59000d url("/imagestemplate/hero.webp") right center / cover no-repeat !important;
-}
-#maincontent > .qt-pageheader > .qt-header-bg > img {visibility:hidden !important}
-@media(max-width:768px){
-  #maincontent > .qt-pageheader > .qt-header-bg {
-    background-image: url("/imagestemplate/hero-small.webp") !important;
-    background-size: auto 100% !important;
-    background-position: 87% center !important;
-    background-blend-mode: normal;
-    box-shadow: inset 0 0 0 100vmax rgba(49,0,8,.32);
-  }
-}
-#scar-snow {position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147483646;user-select:none}
-#scar-snow > span {
-  position:absolute;top:-36px;left:var(--x);color:white;
-  font:normal var(--size)/1 Arial,sans-serif;opacity:var(--alpha);
-  text-shadow:0 1px 3px #43132c50;
-  animation:scar-fall var(--duration) linear var(--delay) infinite;
-}
-@keyframes scar-fall {
-  0% {transform:translate3d(0,0,0)}
-  50% {transform:translate3d(var(--drift),calc(50vh + 24px),0) rotate(100deg)}
-  100% {transform:translate3d(0,calc(100vh + 48px),0) rotate(200deg)}
-}
-@media(max-width:768px){#scar-snow > span:nth-child(even){display:none}}
-@media print, (prefers-reduced-motion:reduce){#scar-snow{display:none}}
-</style>
-<style>
-/* Compact main navigation */
-#navbar { --scar-bar-height: 60px; }
-#navbar, #navbar > .qt-desktopmenu,
-#navbar > .qt-desktopmenu > li,
-#navbar > .qt-desktopmenu > li > a {
-  box-sizing: border-box;
-  height: var(--scar-bar-height) !important;
-  min-height: 0 !important;
-  line-height: var(--scar-bar-height) !important;
-  padding-block: 0 !important;
-  margin-block: 0 !important;
-}
-#navbar > .qt-desktopmenu > li > a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-#navbar .brand-logo img {
-  display: block;
-  width: 112px !important;
-  height: 52px !important;
-  object-fit: contain;
-  margin-block: 0 !important;
-}
-#navbar .qt-popupwindow i, #navbar .qt-menu-switch i {
-  height: auto !important;
-  line-height: 1 !important;
-  margin-block: 0 !important;
-}
-#navbar .qt-popupwindow { column-gap: 6px; }
-</style>
-</head>
- <body>
-  <!-- QT HEADER END ================================ -->
-  <div class="qt-parentcontainer">
-   <div class="qt-menubar-top qt-content-primary hide-on-large-and-down" style="height:40px">
-    <ul class="qt-menu-social" style="display:right; padding: 0; margin: 0;">
-     <li>
-      <a href="#" onclick="showModal(event)" style="font-size: 15px;">
-       Privacy
-      </a>
-     </li>
-     <li class="right">
-      <a href="https://audiomack.com/thescarradio">
-       <i class="qticon-beatport">
-       </i>
-      </a>
-     </li>
-     <li class="right">
-      <a href="https://www.facebook.com/100278461731350">
-       <i class="qticon-facebook">
-       </i>
-      </a>
-     </li>
-     <li class="right">
-      <a href="https://www.twitter.com/scar_radio">
-       <i class="qticon-twitter">
-       </i>
-      </a>
-     </li>
-     <li class="right">
-      <a href="https://www.youtube.com/channel/UCjuhYkn_N8ISlYJI3TZhuNw">
-       <i class="qticon-youtube">
-       </i>
-      </a>
-     </li>
-     <li class="right">
-      <a href="https://instagram.com/thescarradio">
-       <i class="qticon-instagram">
-       </i>
-      </a>
-     </li>
-    </ul>
-   </div>
-   <!-- Modal Structure -->
-   <div class="modal large-modal" id="privacyModal">
-    <div class="modal-content">
-     <span class="close-button" onclick="closeModal()">
-      ×
-     </span>
-     <h2>
-      SCAR RADIO Privacy Policy &amp; GDPR AGREEMENT.
-     </h2>
-     <br/>
-     <div class="entry-content">
-      <p>
-      </p>
-      <p>
-       <em>
-        We reserve the right to make changes to this Policy at any given time. We advise you to frequently visit this page to stay up to date with the way your information is processed.
-       </em>
-      </p>
-      <p>
-       The following Privacy Policy provides complete details about how we collect, receive and use your information. It’s important that you fully understand your relationship with us because, if you reside anywhere in the world outside of the European Union or the European Economic Area (“EU/EEA”), you agree to the terms of this Privacy Policy by listening to SCAR radio.com and/or any of our music streams.
-      </p>
-      <p>
-       If you reside in the EU/EEA, please review the relevant Section carefully, in addition to the entire Privacy Policy, for information on specific options that apply to you.
-      </p>
-      <p>
-       We (and, sometimes, “us,”) meaning SCAR radio.com (and its affiliate sites) receive information from and about you in several ways:
-      </p>
-      <p>
-       ​​
-      </p>
-      <ul class="wp-block-list">
-       <li>
-        <em>
-         You provide it to us directly such as when you email us or participate in a promotion,
-        </em>
-       </li>
-       <li>
-        <em>
-         We receive it from all of the devices you use to access our channels and from websites and services you may use to connect to us, and information we receive or collect from you directly
-        </em>
-       </li>
-       <li>
-        <em>
-         We receive it from collection technology such as beacons or cookies.
-        </em>
-       </li>
-       <li>
-        <em>
-         SCAR radio makes every effort to ensure that the information we collect about you cannot be used to identify you personally, nor can it be used to spam or target you for viruses or other types of malware.
-        </em>
-       </li>
-      </ul>
-      <p>
-       SCAR radio (.com) makes every effort to ensure that the information third parties may collect about you in the course of rendering services to us cannot be used to identify you personally, nor can it be used to spam or target you for viruses or other types of malware, nor will they share any such information with other third parties.
-      </p>
-      <br/>
-      <h2>
-       Section 1
-      </h2>
-      <br/>
-      <p>
-       <strong>
-        Required Information.
-       </strong>
-      </p>
-      <p>
-       <strong>
-        A)
-       </strong>
-       We request certain information including your email address if you register with us for “news” updates on our website. This means you will automatically receive occasional SCAR radio emails announcing new features  and promotions. When you visit any page or service by SCAR radio and listen to our channels, we and some third parties still collect certain non-personal information about you.  Listeners agree automatically to our Terms and our Privacy Policy by listening to our channels. The information we collect cannot be used to identify you personally, nor can it be used to spam or target you for viruses or other types of malware. Information provided voluntarily by you to SCAR radio (or third parties acting on our behalf) also receive information about you whenever you voluntarily choose to email us, participate in a poll or survey, or respond to an advertisement appearing on our channels. For example, we collect information about you if you choose to submit music to us.
-      </p>
-      <p>
-       Your Listening History: We also keep track of connected devices owned by Listener’s listening activity including the channels you listen to and how long you listen to our channels. In addition, we keep track of data necessary to create and maintain your “Favorite Shows”  if you have chosen to create one on our official app or any of the third party apps that allow such an action.
-      </p>
-      <p>
-       <strong>
-        B) Technical Information.
-       </strong>
-      </p>
-      <p>
-       We also may collect listeners non-personally identifiable technical information through the use of log files on web and application servers that automatically create log files that can include your IP address, browser type, Internet service provider, date/time stamps, MAC address, file requested and other usage information although this information will be safeguarded and not be available to third parties other than for statistical purposes.
-      </p>
-      <p>
-       SCAR radio WILL NOT sell your information to anyone.
-      </p>
-      <p>
-       <strong>
-        C) Information about Your Devices.
-       </strong>
-      </p>
-      <p>
-       We may gather information about various smart devices, computers and browsers stored on our servers including Internet Protocol (IP) address, browser type and other related hardware or software information. If you access SCAR radio from a mobile phone, tablet, automobile or other electronic device, we may collect and store information such as device type, operating system version and type, unique identifiers (such as Android Advertising ID, VIN, MAC address, and IDFA), carrier, and other related information for that device.
-      </p>
-      <p>
-       <strong>
-        D) Promotions and Contact Information.
-       </strong>
-      </p>
-      <p>
-       SCAR radio occasionally sponsors contests or promotions through advertisers or affiliate collaborations, that, should you choose to participate, require you to become a registered listener. We will collect certain contact information including your name, mailing address and phone numbers. Each contest or promotion is governed by its own terms and conditions in addition to this Policy and, if you choose to participate, you should also review the contest or promotion’s terms and conditions prior to becoming a registered listener.
-      </p>
-      <p>
-       SCAR radio (.com) makes every effort to ensure that the information we collect about you cannot be used to identify you personally, nor can it be used to spam or target you for viruses or other types of malware.
-      </p>
-      <p>
-       <strong>
-        E) Information Collected from Third Parties
-       </strong>
-      </p>
-      <p>
-       What is Third Party Information?
-      </p>
-      <p>
-       SCAR radio (.com) may collect or receive information about you from third parties (i.e., firms not directly owned by or affiliated with us, but with which we have an agreement relationship) and store it on our servers with other information we may have already collected or received from you.
-      </p>
-      <p>
-       These third parties include
-      </p>
-      <p>
-       ​
-      </p>
-      <ul class="wp-block-list">
-       <li>
-        <em>
-         Marketing companies and data providers that create, maintain and distribute professional marketing lists or segments, or maintain and distribute marketing or similar data.
-        </em>
-       </li>
-       <li>
-        <em>
-         Companies that work with us to serve advertising by collecting and maintaining information on customers and who may provide SCAR radio (.com) with information about those customers, so that we can more effectively serve advertisements and marketing offers to you.
-        </em>
-       </li>
-       <li>
-        <em>
-         Service firms that we hire to provide or make available advertising, features and functionality through our channels or assist with email campaigns.
-        </em>
-       </li>
-       <li>
-        <em>
-         Social media websites (e.g, Facebook), applications or services that you use, or firms that interact on social media websites on our behalf through them, who we may permit to interact through SCAR radio (.com) and who may provide helpful personalisation or information.
-        </em>
-       </li>
-      </ul>
-      <p>
-       We may also use Google Analytics Advertising features to collect  information using Google identifiers, in addition to information collected through standard Google Analytics implementation.
-      </p>
-      <p>
-       SCAR radio (.com) will never identify listeners or facilitate the merging of potentially identifiable information with non-personally identifiable information, collected through any Google advertising product or feature, nor will we distribute data that Google provides to us.
-      </p>
-      <p>
-       SCAR radio (.com) assumes no responsibility or liability in the event a partner or other unaffiliated entity collects uses or shares any information about you in violation of its own privacy policy, our agreement with it or any other applicable laws, rules or regulations.
-      </p>
-      <br/>
-      <h2>
-       Section 2
-      </h2>
-      <br/>
-      <p>
-       <strong>
-        Information Collected from Technology
-       </strong>
-      </p>
-      <p>
-       <strong>
-        A) First Party Cookies.
-       </strong>
-      </p>
-      <p>
-       SCAR radio (.com), like most Internet-based services, uses different kinds of  “cookies” to improve our service and to make your listening experience and use of our website more user-friendly The information we gather from first-party cookies is used entirely to improve our level of service and listening experience, track your return visits to our website and to our advertisers’ websites, authenticate you, collect and aggregate statistical information about all of our listeners, manage multiple instances of our music listening service in a single browser and, finally, identify the date and time you visited our website, updated your current IP address and identify the page or site that referred you to SCAR radio (.com)
-      </p>
-      <p>
-       A first-party cookie can be either a “session cookie” or a “persistent cookie.” Session cookies expire automatically when you close your browser, but persistent cookies remain on your hard drive for an extended period of time. You may control the use of persistent cookies through your browser’s tools or help sections, but your rejection of the use of first-party cookies may limit your full use and enjoyment of SCAR radio (.com).
-      </p>
-      <p>
-       <strong>
-        B) Third Party Cookies.
-       </strong>
-      </p>
-      <p>
-       “Third-party cookies” are placed on listeners hard drives by advertisers and our third-party advertising partners who deliver ads to you on our website. These firms use third-party cookies to collect information about you including the number of times that you have seen an ad, whether you interacted with it, and to provide you with interest-based ads. You may control the use of third-party cookies using your browser’s tools or help sections, but we have no access to or control over third-party cookies placed on your hard drive by advertisers or third-party advertising partners.
-      </p>
-      <p>
-       <strong>
-        C) Beacons and Tracking Pixels.
-       </strong>
-      </p>
-      <p>
-       “Beacons” or “tracking pixels” are one-pixel by one-pixel images embedded on HTML content though are not  used by SCAR radio
-      </p>
-      <p>
-       <strong>
-        D) Local Storage.
-       </strong>
-      </p>
-      <p>
-       We may use “local storage” to keep track of the song playing when your browser window intermittently reloads, and our statistical third-party partners detect your bandwidth speed for optimal audio playback. Your browser may implement HTML5 local storage under its own protocols, along with the ability to manage content stored within this local storage. You may review your browser’s privacy settings to manage the content stored in your HTML5 local storage.
-      </p>
-      <br/>
-      <h2>
-       Section 3
-      </h2>
-      <br/>
-      <p>
-       <strong>
-        Data Collection
-       </strong>
-      </p>
-      <p>
-       A) Information Collected by SCAR radio (.com)
-      </p>
-      <p>
-       In General. In the case of listeners, we may use information and other data we collect about you (or some combination of date and/or information we can extrapolate from the totality of date and/or information we gather) and use it as follows to:
-      </p>
-      <p>
-       ​​
-      </p>
-      <ul class="wp-block-list">
-       <li>
-        <em>
-         Create and facilitate seamless listening to music.
-        </em>
-       </li>
-       <li>
-        <em>
-         Personalize or target content to you so that what you see is relevant to you.
-        </em>
-       </li>
-       <li>
-        <em>
-         Use tracking data and aggregate listener demographics to analyze and measure website and channel usage and patterns to continuously build and/or improve your listening experience.
-        </em>
-       </li>
-       <li>
-        <em>
-         Send you information (including emails about our latest developments and features, as well as information about support and other relevant activities) that you have previously agreed to receive.
-        </em>
-       </li>
-       <li>
-        <em>
-         Report listening information, we only collect the information in bullet points  2, 3 and 4, above, but any such information is non-personal and cannot be used in any way to identify you personally.
-        </em>
-       </li>
-      </ul>
-      <p>
-       <strong>
-        B) Your Email Address.
-       </strong>
-      </p>
-      <p>
-       SCAR radio (.com) will never give or sell a listener’s email address to other companies or persons for their own marketing purposes. However, we may use your email address in the event that we need to inform you about technical issues, service updates or promotions that you have previously agreed to receive..
-      </p>
-      <p>
-       Section 4)
-      </p>
-      <p>
-       <strong>
-        Information Collected by Third Parties
-       </strong>
-      </p>
-      <p>
-       A) In General.
-      </p>
-      <p>
-       SCAR radio will never share your personally identifiable information with third parties other than to:
-      </p>
-      <p>
-       ​​
-      </p>
-      <ul class="wp-block-list">
-       <li>
-        <em>
-         Comply when you have clicked “yes” in response to a message that specifically provides that your email address or other information.
-        </em>
-       </li>
-       <li>
-        <em>
-         Permit you to participate in review or other forms of communication which you have elected to make public,
-        </em>
-       </li>
-       <li>
-        <em>
-         Measure and analyze your use of SCAR radio (.com) by us internally or by third-party firms to measure how long and how frequently you are using SCAR radio (.com) so that our advertising partners can measure advertising effectiveness, provided that any such measurement does not require, nor do we provide, any personally identifiable information about you to such third-party firms. We also take all reasonable precautions to ensure that any third party that handles non-personally identifiable information we collect cannot identify you personally, nor can such information be used to spam or target you for viruses or other types of malware.
-        </em>
-       </li>
-      </ul>
-      <p>
-       <strong>
-        B) Your Personally Identifiable Information.
-       </strong>
-      </p>
-      <p>
-       SCAR radio (.com) will never share a Listener’s personally identifiable information with third parties other than as specifically set forth in the Policy. There are rare cases, however, where we may share personally identifiable information if we need to:
-      </p>
-      <p>
-       ​​
-      </p>
-      <ul class="wp-block-list">
-       <li>
-        Protect against fraud or facilitate risk management,
-       </li>
-       <li>
-        Comply with the law, legal proceedings or court orders,
-       </li>
-       <li>
-        Ensure the safety or security of SCAR radio (.com) listeners, SCAR radio (.com) or even members of the general public in extenuating or urgent circumstances.
-       </li>
-       <li>
-        Protect and defend SCAR radio (.com)  legal and contractual rights or the legal rights of our business or advertising partners or affiliates.
-       </li>
-      </ul>
-      <p>
-       <strong>
-        C) Your Device(s) Data.
-       </strong>
-      </p>
-      <p>
-       SCAR radio (.com) may share information about the devices you use to listen to use with third-party vendors such as advertising partners or service providers.
-      </p>
-      <p>
-       This information may be shared so that we can track advertising conversion events, estimate our number of unique listeners, detect fraudulent activity, debug our service and provide you with more relevant advertising.
-      </p>
-      <p>
-       If you use an iOS-based device to access SCAR radio (.com), you may be able to limit them by enabling “Limit Ad Tracking” at
-       <object height="0">
-       </object>
-      </p>
-      <p>
-       Similarly, if you use an Android-based device, you may be able to limit them by visiting
-       <object height="0">
-       </object>
-      </p>
-      <p>
-       <strong>
-        D) Anonymised Aggregated Data.
-       </strong>
-      </p>
-      <p>
-       While our use of anonymised, non-personally identifiable information is not subject to restrictions under the Policy, SCAR radio (.com) may use anonymised, non-personally identifiable information aggregated from your and other listeners’ personal information to share with third parties, advertising and business partners. This information may include un-identified demographic data, information about the devices from which SCAR radio (.com) is accessed, un-identified location information, and information about the artists, songs listened to. We may use this information to analyze listening patterns or usage, improve your listening experience.
-      </p>
-      <p>
-       <strong>
-        E) SCAR radio (.com) Feedback, Interaction and Surveys
-       </strong>
-      </p>
-      <p>
-       If you provide or post information, observations or opinions on any of our social media platforms or listener participation, any such information, observations or opinions can be read, collected and used by others who access them as they are regarded by those platforms as public domain, through have their own policies and procedures.. You are entirely responsible for the content of them. In the event that you request such information to be removed, we will attempt to do so, but in certain cases SCAR radio (.com) may be unable to remove this information.
-      </p>
-      <p>
-       <strong>
-        F) Data Integrity, Protection and Links to Other Websites
-       </strong>
-      </p>
-      <p>
-       No Listener’s personally identifiable information will ever be used by us for purposes not specifically outlined in this Policy. We will take all reasonable measures to ensure that all of your personally identifiable information collected, processed or stored is protected from corruption, misuse or destruction and is always used solely for the purpose it was collected.
-      </p>
-      <p>
-       <strong>
-        G) Other Websites’ Links.
-       </strong>
-      </p>
-      <p>
-       Some ads on our website may include links to other websites that we do not control and whose privacy policies may be more lenient than those outlined in this Policy. If you submit personal information to these websites, the privacy statements and/or terms and policies of these websites will control their use of your personal information. You are encouraged to familiarize yourself with the policies of any website you visit.
-      </p>
-      <p>
-       Section 5)
-      </p>
-      <p>
-       <strong>
-        Listeners Residing in the EU/EEA
-       </strong>
-      </p>
-      <p>
-       In General. If you reside in the EU/EEA, you have data protection options that you can exercise regarding the protection of your personal information, including the right to prohibit SCAR radio (.com) (and the third parties that work with us to collect information like Google Analytics) from collecting information about you, the right to request (i) access to personal data that we collect about you, (ii) that we amend or update your personal information if it is inaccurate or incomplete, (iii) deletion of your personal information, (iv) that we cease collection your personal information on grounds relating to your personal situation, and (v) a copy of your personal data in electronic format and the right to transmit that personal data for use in another party’s service. You may still access and listen to SCAR radio (.com) Audio Streams, but if you elect to prohibit us or our partners from collecting information about you (as described earlier in this Policy),what we serve to you will be less relevant and certain other services may be compromised or become unavailable. Your options and the mechanisms for selecting them are described below.
-      </p>
-      <p>
-       <strong>
-        A) If you reside in the EU/EEA
-       </strong>
-      </p>
-      <p>
-       As a listener, you may continue under the terms of this Policy which permits us to store your information permitting you to receive information from us, etc, but you must affirmatively elect your data protection options but you must still affirmatively select your data protection options when you access our site.
-      </p>
-      <p>
-       <strong>
-        B) Outside of the EU/EEA.
-       </strong>
-      </p>
-      <p>
-       If you affirmatively elect to permit us to collect information about you in accordance with this Policy so that we can serve relevant information to you, some or all of the data collected in this regard will be transferred outside of and/or stored on servers in jurisdictions outside of the EU/EEA. Similarly, information we receive from users residing in the EU/EEA who nonetheless elect to prohibit the collection of their personal information may also have certain data transferred outside of and/or stored on servers in jurisdictions outside of the EU/EEA.
-      </p>
-      <p>
-       <strong>
-        C) Listeners Outside of the United States Not Residing in the EU and EEA
-       </strong>
-      </p>
-      <p>
-       SCAR radio (.com) permits non-US persons to use and enjoy our service. However, this means that the information you submit to us may be transferred to the U. S. and processed by servers located in the U. S. (or other jurisdictions) and used by us in conformity with and for the purposes set forth in this Policy. If you are not a resident of the U. S. and do not reside in the EU/EEA, you hereby consent and agree that SCAR radio (.com) may collect, process, use and store your information in conformity with this Policy, outside of your resident jurisdiction. In addition, U.S. laws and the laws of other jurisdictions where we or third parties may store information may provide different or more lenient levels of protection for your information than the laws of your resident jurisdiction.
-      </p>
-      <p>
-       <strong>
-        D) Changes to the Privacy Policy
-       </strong>
-      </p>
-      <p>
-       We continually evaluate our Privacy Policy and use all reasonable efforts to maintain policies within or superior to standard industry practice. Any material revisions to this Policy that we make from time-to-time will be posted upon their effective date and we may, at our sole discretion, notify our listeners of any revisions by email sent to the address you provided to us or by a general posting on our website. Unless an email or general posting provides otherwise, any revisions to this Policy will be effective immediately for new listeners and, in the event that  SCAR radio (.com) has chosen to notify our listeners by email, fifteen (15) calendar days following the date of the email or general posting announcing such revision to the Policy.
-      </p>
-     </div>
-     <!-- Add additional privacy text here -->
-    </div>
-   </div>
-   <!-- QT MENUBAR  ================================ -->
-   <nav class="navbar qt-menubar nav-wrapper qt-content-primary sticky-top" id="navbar" style="background-color:#030303; height:80px">
-    <!-- desktop menu  HIDDEN IN MOBILE AND TABLETS -->
-    <ul class="qt-desktopmenu hide-on-xl-and-down animate__animated animate__pulse">
-     <li class="qt-logo-link">
-      <a class="brand-logo qt-logo-text" href="https://thescarradio.com" style="background-color:#030303">
-       <img alt="Home" src="imagestemplate/scar-4.webp" style="height: 80px; width: 112px;"/>
-      </a>
-     </li>
-     <li class="nav-items">
-      <a href="#top-shows" style="background-color:#030303">
-       Top Shows
-      </a>
-     </li>
-     <li class="nav-items">
-      <a href="#schedule" style="background-color:#030303">
-       Schedule
-      </a>
-     </li>
-     <li class="nav-items">
-      <a href="#top-events" style="background-color:#030303">
-       Events
-      </a>
-     </li>
-     <li class="nav-items">
-      <a href="scar-about-us.pdf" style="background-color:#030303" target="_blank">
-       About Us
-      </a>
-     </li>
-     <li class="nav-items">
-      <a href="#contacts" style="background-color:#030303">
-       Contacts
-      </a>
-     </li>
-     <li class="nav-items">
-      <a href="https://audiomack.com/thescarradio" style="background-color:#030303" target="_blank">
-       DJ MIX
-      </a>
-     </li>
-     <!--<li class="nav-items flash-pop">-->
-     <!-- <a href="https://forms.gle/K3PwbdEg6e3P4yNc8" style="background-color:#030303" target="_blank">-->
-     <!--  Register for Novelty Match-->
-     <!-- </a>-->
-     <!--</li>-->
-     <!-- <li class="nav-items right"><a href="#!" data-expandable="#qtsearchbar" class="qt-btn qt-btn-l qt-scrolltop"><i class="icon dripicons-search"></i></a></li> -->
-     <li class="nav-items right">
-      <a class="qt-popupwindow" data-height="500" data-name="Music Player" data-width="320" href="scarradio-popup.html" style="background-color:#030303">
-       <i class="icon dripicons-duplicate">
-       </i>
-       Popup
-      </a>
-     </li>
-     <!-- <li class="nav-itwms right"><a href="#!" class="button-playlistswitch" data-activates="channelslist"><i class="icon dripicons-media-play"></i> Listen</a></li> -->
-    </ul>
-    <!-- mobile menu icon and logo VISIBLE ONLY TABLET AND MOBILE-->
-    <ul class="qt-desktopmenu hide-on-xl-only">
-     <li>
-      <a class="button-collapse qt-menu-switch qt-btn qt-btn-primary qt-btn-m" data-activates="qt-mobile-menu" href="#" style="background-color: #890901 !important; height:80px">
-       <i class="dripicons-menu">
-       </i>
-      </a>
-     </li>
-     <li>
-      <a class="brand-logo qt-logo-text" href="#!">
-       <img alt="Home" src="imagestemplate/scar-4.webp" style="height: 80px; width: 112px;"/>
-      </a>
-     </li>
-    </ul>
-   </nav>
-   <!-- mobile menu -->
-   <div class="side-nav qt-content-primary" id="qt-mobile-menu">
-    <ul class="qt-side-nav">
-     <li class="qt-logo-link">
-      <a class="brand-logo qt-logo-text" href="https://thescarradio.com" style="background-color:#030303">
-       <img alt="Home" src="imagestemplate/scar-4.webp" style="height: 67px; width: 112px;"/>
-      </a>
-     </li>
-     <li class="menu-item">
-      <a href="#top-shows" style="background-color:#030303">
-       TOP SHOWS
-      </a>
-     </li>
-     <li class="menu-item" style="background-color:#030303">
-      <a href="#schedule">
-       Schedule
-      </a>
-     </li>
-     <li class="menu-item">
-      <a href="#top-events" style="background-color:#030303">
-       Events
-      </a>
-     </li>
-     <li class="nav-items">
-      <a href="scar-about-us.pdf" style="background-color:#030303" target="_blank">
-       About Us
-      </a>
-     </li>
-     <li class="nav-items">
-      <a href="https://audiomack.com/thescarradio" style="background-color:#030303" target="_blank">
-       DJ MIX
-      </a>
-     </li>
-     <!--<li class="nav-items flash-pop">-->
-     <!-- <a href="https://forms.gle/K3PwbdEg6e3P4yNc8" style="background-color:#030303" target="_blank">-->
-     <!--  Register for Novelty Match-->
-     <!-- </a>-->
-     <!--</li>-->
-    </ul>
-   </div>
-   <!-- mobile toolbar -->
-   <ul class="qt-mobile-toolbar qt-content-primary-dark qt-content-aside hide-on-large-only">
-    <li>
-     <a class="qt-popupwindow" data-height="500" data-name="Music Player" data-width="320" href="scarradio-popup.html">
-      <i class="icon dripicons-duplicate">
-      </i>
-     </a>
-    </li>
-   </ul>
-   <div class="qt-main" id="maincontent">
-    <div class="qt-pageheader qt-negative">
-     <div class="qt-container">
-      <div class="qt-playercontainer-header">
-       <h1 class="qt-tags qt-caption qt-spacer-s qt-text-shadow animate__animated animate__bounceIn" id="qtradiotitle" style="border:none; font-size: 70px;font-family: 'Rockville Solid', sans-serif; text-transform: initial;">
-        <a href="https://thescarradio.com" style="color: #fff;">
-         Hear . Feel . Scar
-        </a>
-       </h1>
-       <h2 class="qt-text-shadow" id="qtradiotitle">
-        <a href="https://thescarradio.com" style="cursor: pointer;font-family: 'Rockville Solid', sans-serif; font-size: 20px; color: #fff; margin-bottom: 5px;display:none">
-         SCAR RADIO
-        </a>
-       </h2>
-      </div>
-      <div class="qt-playercontainer-musicplayer" id="qtmusicplayer">
-       <div class="qt-musicplayer">
-        <div class="ui360 ui360-vis qt-ui360 circle-border" style="
-            background-image: none; 
-            border-radius: 50%; 
-            border: 5px solid #fc8811; 
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            width: 100px;
-            height: 100px;">
-         <a href="https://443-1.autopo.st/189/radio.mp3" id="playerlink" style="display: block; width: 100%; height: 100%; border-radius: 50%;">
-         </a>
-        </div>
-       </div>
-      </div>
-      <h2 class="qt-tags qt-caption qt-spacer-s qt-text-shadow qt-caption qt-spacer-s" style="border:none; font-size: 10px; color:#fff">
-       <h4 class="qt-text-shadow" style="margin-bottom:15px;font-family: Roboto Mono, monospace">
-        NOW PLAYING
-        <span class="animate-flicker" id="currentTrackId" style="color:#fff">
-        </span>
-       </h4>
-       <span style="font-size:14px;color:#a52920;background:#fff;display:inline-block;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;line-height:1.4;padding:4px 10px;border-radius:5px;text-shadow:none;">
-        NEXT
-        <span id="nextTrackId">
-        </span>
-       </span>
-      </h2>
-     </div>
-     <div class="qt-header-bg" data-bgimage="imagestemplate/frame15.webp" style="opacity:0.9; height:100%; margin-top: 35px">
-      <canvas id="canvas">
-       Canvas is not supported in your browser.
-      </canvas>
-      <img loading="lazy" alt="Featured image" height="302" src="imagestemplate/frame15.webp" width="300"/>
-     </div>
-    </div>
-    <div class="" style="margin-top:0px;text-align: center;position: relative;background: #fff;height: 15px;">
-    </div>
-    <!-- ======================= ON AIR BANNER SECTION ======================= -->
-    <div class="advertise-section" style="
-    text-align: center; 
-    padding: 40px; 
-    background-color: #b5c8ef; 
-    color: white; 
-    margin: 10px 0;">
-     <div class="news-ticker" style="margin-bottom: 10px; overflow: hidden; white-space: nowrap; background-color: #850101; padding: 10px; border-radius: 5px;">
-      <p style="display: inline-block; font-family:Roboto Mono, monospace; font-size: 1.0em; color: #FFF; animation: marquee 20s linear infinite;">
-       Boost Your Brand's Reach – Advertise with Us and Connect with Thousands! CONTACT US info@thescarradio.com
-      </p>
-     </div>
-     <!-- Image Slideshow Container -->
-     <div class="advertise-slideshow" style="position: relative; margin: auto;">
-      <!-- Slide 1 -->
-      <div class="slide fade" style="display: none;">
-       <img src="/imagestemplate/scar_usa.webp" style="width: 100%; border-radius: 10px;"/>
-      </div>
-      <!-- Slide 2 -->
-      <div class="slide fade" style="display: none;">
-       <img src="/imagestemplate/record_jun.webp" style="width: 100%; border-radius: 10px;"/>
-      </div>
-      <!-- Slide 3 -->
-      <div class="slide fade" style="display: none;">
-          <img src="/imagestemplate/elect-uni.webp" style="width: 100%; border-radius: 10px;">
-      </div>
-      <!-- Slide 4 -->
-      <!--<div class="slide fade" style="display: none;">-->
-      <!-- <img src="/imagestemplate/football.jpeg" style="width: 100%; border-radius: 10px;"/>-->
-      <!--</div>-->
-     </div>
-     <!-- Moving Text (News Ticker) -->
-     <div class="news-ticker" style="margin-top: 10px; overflow: hidden; white-space: nowrap; background-color: #850101; padding: 10px; border-radius: 5px;">
-      <p style="display: inline-block; font-family:Roboto Mono, monospace; font-size: 1.0em; color: #FFF; animation: marquee 20s linear infinite;">
-       Boost Your Brand's Reach – Advertise with Us and Connect with Thousands! CONTACT US info@thescarradio.com
-      </p>
-     </div>
-    </div>
-    <!-- ======================= UPCOMING SHOWS  SECTION ======================= -->
-    <!-- ======================= POST SLIDESHOW ======================= -->
-    <div class="qt-section qt-content-primary-light" style="background-color:#013220">
-     <div class="qt-container qt-spacer-m" id="top-shows" style="margin-top: 50px;">
-      <h3 class="qt-caption-med" style="text-align: left;font-family: Roboto Mono, monospace;">
-       <span>
-        TOP SHOWS
-       </span>
-      </h3>
-      <hr class="qt-spacer-s"/>
-      <!-- SLIDESHOW POST ================================================== -->
-      <div class="qt-slickslider-container qt-slickslider-externalarrows">
-       <div class="row">
-        <div class="qt-slickslider qt-slickslider-multiple qt-text-shadow" data-arrows="true" data-arrowsmobile="true" data-autoplay="true" data-centermode="false" data-centermodemobile="true" data-dots="false" data-dotsmobile="false" data-infinite="true" data-infinitemobile="false" data-pauseonhover="true" data-slidestoshow="3" data-slidestoshowmobile="1" data-variablewidth="false" data-variablewidthmobile="true">
-         <!-- SLIDESHOW ITEM -->
-         <div class="qt-item">
-          <!-- POST VERTICAL ITEM ========================= -->
-          <div class="qt-part-archive-item qt-vertical">
-           <div class="qt-item-header">
-            <div class="qt-header-mid qt-vc">
-             <div class="qt-vi">
-              <h3 class="qt-title">
-               <a class="qt-text-shadow" href="#">
-               </a>
-              </h3>
-             </div>
-            </div>
-            <div class="qt-header-bg" data-bgimage="imagestemplate/scar-gif.webp" style="opacity: 1;">
-             <img loading="lazy" alt="Featured image" height="302" src="imagestemplate/scar-gif.webp" width="690"/>
-            </div>
-           </div>
-          </div>
-          <!-- POST VERTICAL ITEM END ========================= -->
-         </div>
-         <!-- SLIDESHOW ITEM -->
-         <div class="qt-item">
-          <!-- POST VERTICAL ITEM ========================= -->
-          <div class="qt-part-archive-item qt-vertical">
-           <div class="qt-item-header">
-            <div class="qt-header-mid qt-vc">
-             <div class="qt-vi">
-              <h3 class="qt-title">
-               <a class="qt-text-shadow" href="#">
-               </a>
-              </h3>
-             </div>
-            </div>
-            <div class="qt-header-bg" data-bgimage="imagestemplate/top-shows-10.webp" style="opacity: 1;">
-             <img loading="lazy" alt="Featured image" height="302" src="imagestemplate/top-shows-10.webp" width="690"/>
-            </div>
-           </div>
-          </div>
-          <!-- POST VERTICAL ITEM END ========================= -->
-         </div>
-         <div class="qt-item">
-          <!-- POST VERTICAL ITEM ========================= -->
-          <div class="qt-part-archive-item qt-vertical">
-           <div class="qt-item-header">
-            <div class="qt-header-mid qt-vc">
-             <div class="qt-vi">
-              <h3 class="qt-title">
-               <a class="qt-text-shadow" href="#">
-               </a>
-              </h3>
-             </div>
-            </div>
-            <div class="qt-header-bg" data-bgimage="imagestemplate/untouchednew.webp" style="opacity: 1;">
-             <img loading="lazy" alt="Featured image" height="302" src="imagestemplate/untouchednew.webp" width="690"/>
-            </div>
-           </div>
-          </div>
-          <!-- POST VERTICAL ITEM END ========================= -->
-         </div>
-         <!-- SLIDESHOW ITEM -->
-         <div class="qt-item">
-          <!-- POST VERTICAL ITEM ========================= -->
-          <div class="qt-part-archive-item qt-vertical">
-           <div class="qt-item-header">
-            <div class="qt-header-mid qt-vc">
-             <div class="qt-vi">
-              <h3 class="qt-title">
-               <a class="qt-text-shadow" href="#">
-               </a>
-              </h3>
-             </div>
-            </div>
-            <div class="qt-header-bg" data-bgimage="imagestemplate/scar-2.webp" style="opacity: 1;">
-             <img loading="lazy" alt="Featured image" height="302" src="imagestemplate/scar-2.webp" width="690"/>
-            </div>
-           </div>
-          </div>
-          <!-- POST VERTICAL ITEM END ========================= -->
-         </div>
-         <!-- SLIDESHOW ITEM -->
-         <div class="qt-item">
-          <!-- POST VERTICAL ITEM ========================= -->
-          <div class="qt-part-archive-item qt-vertical">
-           <div class="qt-item-header">
-            <div class="qt-header-mid qt-vc">
-             <div class="qt-vi">
-              <h3 class="qt-title">
-               <a class="qt-text-shadow" href="#">
-               </a>
-              </h3>
-             </div>
-            </div>
-            <div class="qt-header-bg" data-bgimage="imagestemplate/fullcharge.webp" style="opacity: 1;">
-             <img loading="lazy" alt="Featured image" height="302" src="imagestemplate/fullcharge.webp" width="690"/>
-            </div>
-           </div>
-          </div>
-         </div>
-         <!-- SLIDESHOW ITEM -->
-         <div class="qt-item">
-          <!-- POST VERTICAL ITEM ========================= -->
-          <div class="qt-part-archive-item qt-vertical">
-           <div class="qt-item-header">
-            <div class="qt-header-mid qt-vc">
-             <div class="qt-vi">
-              <h3 class="qt-title">
-               <a class="qt-text-shadow" href="#">
-               </a>
-              </h3>
-             </div>
-            </div>
-            <div class="qt-header-bg" data-bgimage="imagestemplate/scar-4.webp" style="opacity: 1;">
-             <img loading="lazy" alt="Featured image" height="302" src="imagestemplate/scar-4.webp" width="690"/>
-            </div>
-           </div>
-          </div>
-          <!-- POST VERTICAL ITEM END ========================= -->
-         </div>
-         <!-- SLIDESHOW ITEM -->
-         <div class="qt-item">
-          <!-- POST VERTICAL ITEM ========================= -->
-          <div class="qt-part-archive-item qt-vertical">
-           <div class="qt-item-header">
-            <!-- <div class="qt-header-top">
-                                                <ul class="qt-tags">
-                                                    <li><a href="#">Adventure</a></li>
-                                                </ul>
-                                                <div class="qt-feedback">
-                                                    <a>17<i class="dripicons-message"></i></a><a>34<i class="dripicons-heart"></i></a>
-                                                </div>
-                                            </div> -->
-            <div class="qt-header-mid qt-vc">
-             <div class="qt-vi">
-              <h3 class="qt-title">
-               <a class="qt-text-shadow" href="#">
-               </a>
-              </h3>
-             </div>
-            </div>
-            <div class="qt-header-bg" data-bgimage="imagestemplate/MIADDEYCHARGE.webp" style="opacity: 1;">
-             <img loading="lazy" alt="Featured image" height="302" src="imagestemplate/MIADDEYCHARGE.webp" width="690"/>
-            </div>
-           </div>
-          </div>
-          <!-- POST VERTICAL ITEM END ========================= -->
-         </div>
-         <!-- SLIDESHOW ITEM -->
-         <div class="qt-item">
-          <!-- POST VERTICAL ITEM ========================= -->
-          <div class="qt-part-archive-item qt-vertical">
-           <div class="qt-item-header">
-            <!-- <div class="qt-header-top">
-                                                <ul class="qt-tags">
-                                                    <li><a href="#">Adventure</a></li>
-                                                </ul>
-                                                <div class="qt-feedback">
-                                                    <a>17<i class="dripicons-message"></i></a><a>34<i class="dripicons-heart"></i></a>
-                                                </div>
-                                            </div> -->
-            <div class="qt-header-mid qt-vc">
-             <div class="qt-vi">
-              <h3 class="qt-title">
-               <a class="qt-text-shadow" href="#">
-               </a>
-              </h3>
-             </div>
-            </div>
-            <div class="qt-header-bg" data-bgimage="imagestemplate/scar-5.webp" style="opacity: 1;">
-             <img loading="lazy" alt="Featured image" height="302" src="imagestemplate/scar-5.webp" width="690"/>
-            </div>
-           </div>
-          </div>
-          <!-- POST VERTICAL ITEM END ========================= -->
-         </div>
-         <!-- SLIDESHOW ITEM -->
-         <div class="qt-item">
-          <!-- POST VERTICAL ITEM ========================= -->
-          <div class="qt-part-archive-item qt-vertical">
-           <div class="qt-item-header">
-            <!-- <div class="qt-header-top">
-                                                <ul class="qt-tags">
-                                                    <li><a href="#">Adventure</a></li>
-                                                </ul>
-                                                <div class="qt-feedback">
-                                                    <a>17<i class="dripicons-message"></i></a><a>34<i class="dripicons-heart"></i></a>
-                                                </div>
-                                            </div> -->
-            <div class="qt-header-mid qt-vc">
-             <div class="qt-vi">
-              <h3 class="qt-title">
-               <a class="qt-text-shadow" href="#">
-               </a>
-              </h3>
-             </div>
-            </div>
-            <div class="qt-header-bg" data-bgimage="imagestemplate/scar-7.webp" style="opacity: 1;">
-             <img loading="lazy" alt="Featured image" height="302" src="imagestemplate/scar-7.webp" width="690"/>
-            </div>
-           </div>
-          </div>
-          <!-- POST VERTICAL ITEM END ========================= -->
-         </div>
-         <!-- SLIDESHOW ITEM -->
-         <div class="qt-item">
-          <!-- POST VERTICAL ITEM ========================= -->
-          <div class="qt-part-archive-item qt-vertical">
-           <div class="qt-item-header">
-            <!-- <div class="qt-header-top">
-                                                <ul class="qt-tags">
-                                                    <li><a href="#">Adventure</a></li>
-                                                </ul>
-                                                <div class="qt-feedback">
-                                                    <a>17<i class="dripicons-message"></i></a><a>34<i class="dripicons-heart"></i></a>
-                                                </div>
-                                            </div> -->
-            <div class="qt-header-mid qt-vc">
-             <div class="qt-vi">
-              <h3 class="qt-title">
-               <a class="qt-text-shadow" href="#">
-               </a>
-              </h3>
-             </div>
-            </div>
-            <div class="qt-header-bg" data-bgimage="imagestemplate/scar-8.webp" style="opacity: 1;">
-             <img loading="lazy" alt="Featured image" height="302" src="imagestemplate/scar-8.webp" width="690"/>
-            </div>
-           </div>
-          </div>
-          <!-- POST VERTICAL ITEM END ========================= -->
-         </div>
-         <!-- SLIDESHOW ITEM -->
-         <!-- SLIDESHOW ITEM -->
-         <!-- SLIDESHOW ITEM -->
-         <div class="qt-item">
-          <!-- POST VERTICAL ITEM ========================= -->
-          <div class="qt-part-archive-item qt-vertical">
-           <div class="qt-item-header">
-            <!-- <div class="qt-header-top">
-                                                <ul class="qt-tags">
-                                                    <li><a href="#">Adventure</a></li>
-                                                </ul>
-                                                <div class="qt-feedback">
-                                                    <a>17<i class="dripicons-message"></i></a><a>34<i class="dripicons-heart"></i></a>
-                                                </div>
-                                            </div> -->
-            <div class="qt-header-mid qt-vc">
-             <div class="qt-vi">
-              <h3 class="qt-title">
-               <a class="qt-text-shadow" href="#">
-               </a>
-              </h3>
-             </div>
-            </div>
-            <div class="qt-header-bg" data-bgimage="imagestemplate/scar-top10.webp" style="opacity: 1;">
-             <img loading="lazy" alt="Featured image" height="302" src="imagestemplate/scar-top10.webp" width="690"/>
-            </div>
-           </div>
-          </div>
-          <!-- POST VERTICAL ITEM END ========================= -->
-         </div>
-        </div>
-       </div>
-      </div>
-      <!-- SLIDESHOW POST END ================================================== -->
-     </div>
-    </div>
-    <hr class="qt-spacer-m"/>
-    <div class="title">
-     <h1 id="the-scar">
-      THE SCAR RADIO
-     </h1>
-    </div>
-    <div class="qt-section qt-content-primary-light" id="schedule" style="background-color:#ff7669">
-     <div class="qt-container qt-spacer-l">
-      <h3 class="qt-caption-med">
-       <span>
-        <span class="material-icons" id="weekly" style="font-family: Roboto Mono, monospace;">
-        </span>
-        RADIO Schedule
-       </span>
-      </h3>
-      <hr class="qt-spacer-s"/>
-      <!-- SCHEDULE ================================================== -->
-      <div class="qt-show-schedule">
-       <!-- TAB MENU ==== -->
-       <ul class="tabs">
-        <li class="tab">
-         <a href="#daymonday" id="monday">
-          Mon
-         </a>
-        </li>
-        <li class="tab">
-         <a href="#daytuesday" id="tuesday">
-          Tue
-         </a>
-        </li>
-        <li class="tab">
-         <a href="#daywednesday" id="wednesday">
-          Wed
-         </a>
-        </li>
-        <li class="tab">
-         <a href="#daythursday" id="thursday">
-          Thur
-         </a>
-         <li>
-          <li class="tab">
-           <a href="#dayfriday" id="friday">
-            Fri
-           </a>
-          </li>
-          <li class="tab">
-           <a href="#daysaturday" id="saturday">
-            Sat
-           </a>
-          </li>
-          <li class="tab">
-           <a href="#daysunday" id="sunday">
-            Sun
-           </a>
-          </li>
-         </li>
-        </li>
-       </ul>
-       <!-- TAB MENU END ==== -->
-       <hr class="qt-spacer-s"/>
-       <!-- TAB CONTENTS ======================================== -->
-       <div class="qt-show-schedule-day" id="daymonday">
-        <!-- SCHEDULE DAY ================================================== -->
-        <div class="qt-show-schedule-day row">
-         <div class="col s12 m4 l4">
-          <!-- SCHEDULE SHOW ========================= -->
-          <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-           <div class="qt-item-header">
-            <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-             <div class="qt-vi">
-              <h4 class="qt-item-title qt-title">
-               <a class="qt-ellipsis qt-t" href="#read" id="monday-0">
-               </a>
-              </h4>
-              <p class="qt-item-det">
-               <span class="qt-time" id="monday-0-time">
-               </span>
-              </p>
-             </div>
-            </div>
-            <a class="qt-info bottom right" href="#">
-             <i class="dripicons-information">
-             </i>
-            </a>
-           </div>
-          </div>
-          <!-- SCHEDULE SHOW END ========================= -->
-         </div>
-         <div class="col s12 m4 l4">
-          <!-- SCHEDULE SHOW ========================= -->
-          <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-           <div class="qt-item-header">
-            <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-             <div class="qt-vi">
-              <h4 class="qt-item-title qt-title">
-               <a class="qt-ellipsis qt-t" href="#read" id="monday-1">
-               </a>
-              </h4>
-              <p class="qt-item-det">
-               <span class="qt-time" id="monday-1-time">
-               </span>
-              </p>
-             </div>
-            </div>
-            <a class="qt-info bottom right" href="#">
-             <i class="dripicons-information">
-             </i>
-            </a>
-           </div>
-          </div>
-          <!-- SCHEDULE SHOW END ========================= -->
-         </div>
-         <div class="col s12 m4 l4">
-          <!-- SCHEDULE SHOW ========================= -->
-          <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-           <div class="qt-item-header">
-            <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-             <div class="qt-vi">
-              <h4 class="qt-item-title qt-title">
-               <a class="qt-ellipsis qt-t" href="#read" id="monday-2">
-               </a>
-              </h4>
-              <p class="qt-item-det">
-               <span class="qt-time" id="monday-2-time">
-               </span>
-              </p>
-             </div>
-            </div>
-            <a class="qt-info bottom right" href="#">
-             <i class="dripicons-information">
-             </i>
-            </a>
-           </div>
-          </div>
-          <!-- SCHEDULE SHOW END ========================= -->
-         </div>
-         <div class="col s12 m4 l4">
-          <!-- SCHEDULE SHOW ========================= -->
-          <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-           <div class="qt-item-header">
-            <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-             <div class="qt-vi">
-              <h4 class="qt-item-title qt-title">
-               <a class="qt-ellipsis qt-t" href="#read" id="monday-3">
-               </a>
-              </h4>
-              <p class="qt-item-det">
-               <span class="qt-time" id="monday-3-time">
-               </span>
-              </p>
-             </div>
-            </div>
-            <a class="qt-info bottom right" href="#">
-             <i class="dripicons-information">
-             </i>
-            </a>
-           </div>
-          </div>
-          <!-- SCHEDULE SHOW END ========================= -->
-         </div>
-         <div class="col s12 m4 l4">
-          <!-- SCHEDULE SHOW ========================= -->
-          <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-           <div class="qt-item-header">
-            <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-             <div class="qt-vi">
-              <h4 class="qt-item-title qt-title">
-               <a class="qt-ellipsis qt-t" href="#read" id="monday-4">
-               </a>
-              </h4>
-              <p class="qt-item-det">
-               <span class="qt-time" id="monday-4-time">
-               </span>
-              </p>
-             </div>
-            </div>
-            <a class="qt-info bottom right" href="#">
-             <i class="dripicons-information">
-             </i>
-            </a>
-           </div>
-          </div>
-          <!-- SCHEDULE SHOW END ========================= -->
-         </div>
-         <div class="col s12 m4 l4">
-          <!-- SCHEDULE SHOW ========================= -->
-          <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-           <div class="qt-item-header">
-            <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-             <div class="qt-vi">
-              <h4 class="qt-item-title qt-title">
-               <a class="qt-ellipsis qt-t" href="#read" id="monday-5">
-               </a>
-              </h4>
-              <p class="qt-item-det">
-               <span class="qt-time" id="monday-5-time">
-               </span>
-              </p>
-             </div>
-            </div>
-            <a class="qt-info bottom right" href="#">
-             <i class="dripicons-information">
-             </i>
-            </a>
-           </div>
-          </div>
-          <!-- SCHEDULE SHOW END ========================= -->
-         </div>
-         <div class="col s12 m4 l4">
-          <!-- SCHEDULE SHOW ========================= -->
-          <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-           <div class="qt-item-header">
-            <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-             <div class="qt-vi">
-              <h4 class="qt-item-title qt-title">
-               <a class="qt-ellipsis qt-t" href="#read" id="monday-6">
-               </a>
-              </h4>
-              <p class="qt-item-det">
-               <span class="qt-time" id="monday-6-time">
-               </span>
-              </p>
-             </div>
-            </div>
-            <a class="qt-info bottom right" href="#">
-             <i class="dripicons-information">
-             </i>
-            </a>
-           </div>
-          </div>
-          <!-- SCHEDULE SHOW END ========================= -->
-         </div>
-         <div class="col s12 m4 l4">
-          <!-- SCHEDULE SHOW ========================= -->
-          <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-           <div class="qt-item-header">
-            <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-             <div class="qt-vi">
-              <h4 class="qt-item-title qt-title">
-               <a class="qt-ellipsis qt-t" href="#read" id="monday-7">
-               </a>
-              </h4>
-              <p class="qt-item-det">
-               <span class="qt-time" id="monday-7-time">
-               </span>
-              </p>
-             </div>
-            </div>
-            <a class="qt-info bottom right" href="#">
-             <i class="dripicons-information">
-             </i>
-            </a>
-           </div>
-          </div>
-          <!-- SCHEDULE SHOW END ========================= -->
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-       </div>
-       <!-- SCHEDULE DAY END ================================================== -->
-      </div>
-      <div class="qt-show-schedule-day" id="daytuesday">
-       <!-- SCHEDULE DAY ================================================== -->
-       <div class="qt-show-schedule-day row">
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="tuesday-0">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="tuesday-0-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="tuesday-1">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="tuesday-1-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="tuesday-2">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="tuesday-2-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="tuesday-3">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="tuesday-3-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="tuesday-4">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="tuesday-4-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="tuesday-5">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="tuesday-5-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="tuesday-6">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="tuesday-6-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="tuesday-7">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="tuesday-7-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-       </div>
-       <!-- SCHEDULE DAY END ================================================== -->
-      </div>
-      <div class="qt-show-schedule-day" id="daywednesday">
-       <!-- SCHEDULE DAY ================================================== -->
-       <div class="qt-show-schedule-day row">
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="wednesday-0">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="wednesday-0-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="wednesday-1">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="wednesday-1-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="wednesday-2">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="wednesday-2-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="wednesday-3">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="wednesday-3-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="wednesday-4">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="wednesday-4-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="wednesday-5">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="wednesday-5-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="wednesday-6">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="wednesday-6-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="wednesday-7">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="wednesday-7-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-       </div>
-       <!-- SCHEDULE DAY END ================================================== -->
-      </div>
-      <div class="qt-show-schedule-day" id="daythursday">
-       <!-- SCHEDULE DAY ================================================== -->
-       <div class="qt-show-schedule-day row">
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="thursday-0">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="thursday-0-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="thursday-1">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="thursday-1-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#013220;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="thursday-2">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="thursday-2-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#013220;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="thursday-3">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="thursday-3-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="thursday-4">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="thursday-4-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="thursday-5">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="thursday-5-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="thursday-6">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="thursday-6-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="thursday-7">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="thursday-7-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-       </div>
-       <!-- SCHEDULE DAY END ================================================== -->
-      </div>
-      <div class="qt-show-schedule-day" id="dayfriday">
-       <!-- SCHEDULE DAY ================================================== -->
-       <div class="qt-show-schedule-day row">
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="friday-0">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="friday-0-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#013220;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="friday-1">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="friday-1-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="friday-2">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="friday-2-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="friday-3">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="friday-3-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#013220;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="friday-4">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="friday-4-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="friday-5">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="friday-5-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="friday-6">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="friday-6-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="friday-7">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="friday-7-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-       </div>
-       <!-- SCHEDULE DAY END ================================================== -->
-      </div>
-      <div class="qt-show-schedule-day" id="daysaturday">
-       <!-- SCHEDULE DAY ================================================== -->
-       <div class="qt-show-schedule-day row">
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#013220;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="saturday-0">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="saturday-0-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="saturday-1">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="saturday-1-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="saturday-2">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="saturday-2-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="saturday-3">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="saturday-3-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#333374;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="saturday-4">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="saturday-4-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#013220;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="saturday-5">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="saturday-5-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="saturday-6">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="saturday-6-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="saturday-7">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="saturday-7-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-       </div>
-       <!-- SCHEDULE DAY END ================================================== -->
-      </div>
-      <div class="qt-show-schedule-day" id="daysunday">
-       <!-- SCHEDULE DAY ================================================== -->
-       <div class="qt-show-schedule-day row">
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#013220;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="sunday-0">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="sunday-0-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#013220;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="sunday-1">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="sunday-1-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#013220;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="sunday-2">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="sunday-2-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="sunday-3">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="sunday-3-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="sunday-4">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="sunday-4-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-        <div class="col s12 m4 l4">
-         <!-- SCHEDULE SHOW ========================= -->
-         <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-            <div class="qt-vi">
-             <h4 class="qt-item-title qt-title">
-              <a class="qt-ellipsis qt-t" href="#read" id="sunday-5">
-              </a>
-             </h4>
-             <p class="qt-item-det">
-              <span class="qt-time" id="sunday-5-time">
-              </span>
-             </p>
-            </div>
-           </div>
-           <a class="qt-info bottom right" href="#">
-            <i class="dripicons-information">
-            </i>
-           </a>
-          </div>
-         </div>
-         <div class="col s12 m4 l4">
-          <!-- SCHEDULE SHOW ========================= -->
-          <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-           <div class="qt-item-header">
-            <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-             <div class="qt-vi">
-              <h4 class="qt-item-title qt-title">
-               <a class="qt-ellipsis qt-t" href="#read" id="sunday-6">
-               </a>
-              </h4>
-              <p class="qt-item-det">
-               <span class="qt-time" id="sunday-6-time">
-               </span>
-              </p>
-             </div>
-            </div>
-            <a class="qt-info bottom right" href="#">
-             <i class="dripicons-information">
-             </i>
-            </a>
-           </div>
-          </div>
-          <!-- SCHEDULE SHOW END ========================= -->
-         </div>
-         <div class="col s12 m4 l4">
-          <!-- SCHEDULE SHOW ========================= -->
-          <div class="qt-part-archive-item qt-part-show-schedule-day-item">
-           <div class="qt-item-header">
-            <div class="qt-header-mid qt-vc" style="background-color:#890901;">
-             <div class="qt-vi">
-              <h4 class="qt-item-title qt-title">
-               <a class="qt-ellipsis qt-t" href="#read" id="sunday-7">
-               </a>
-              </h4>
-              <p class="qt-item-det">
-               <span class="qt-time" id="sunday-7-time">
-               </span>
-              </p>
-             </div>
-            </div>
-            <a class="qt-info bottom right" href="#">
-             <i class="dripicons-information">
-             </i>
-            </a>
-           </div>
-          </div>
-          <!-- SCHEDULE SHOW END ========================= -->
-         </div>
-         <!-- SCHEDULE SHOW END ========================= -->
-        </div>
-       </div>
-       <!-- SCHEDULE DAY END ================================================== -->
-      </div>
-      <!-- TAB CONTENTS END ======================================== -->
-     </div>
-     <!-- SCHEDULE END ================================================== -->
-    </div>
-   </div>
-   <!-- ======================= SCHEDULE  SECTION ======================= -->
-   <hr class="qt-spacer-l" id="top-events"/>
-   <div class="qt-section qt-content-primary-light" style="background-color:#5d64ae">
-    <div class="qt-header-bg animate__animated animate__fadeIn animate__repeat-1" data-bgimage="imagestemplate/microphone-01.webp" id="" style="width: 300px;height: 700px;">
-     <img loading="lazy" alt="Featured image" src="imagestemplate/microphone-01.webp"/>
-    </div>
-    <div class="qt-container qt-spacer-m" id="upcoming-events" style="margin-bottom: 40px;">
-     <h3 class="qt-caption-med animate__animated animate__shakeY">
-      <span style="font-family: Roboto Mono, monospace;">
-       UPCOMING EVENTS
-      </span>
-     </h3>
-     <hr class="qt-spacer-s"/>
-     <!-- SLIDESHOW POST ================================================== -->
-     <div class="qt-slickslider-container qt-slickslider-externalarrows" style="margin:25px">
-      <div class="row">
-       <div class="qt-slickslider qt-slickslider-multiple qt-text-shadow" data-arrows="true" data-arrowsmobile="true" data-autoplay="true" data-centermode="false" data-centermodemobile="true" data-dots="false" data-dotsmobile="false" data-infinite="true" data-infinitemobile="false" data-pauseonhover="true" data-slidestoshow="3" data-slidestoshowmobile="1" data-variablewidth="false" data-variablewidthmobile="true">
-        <!-- SLIDESHOW ITEM -->
-        <div class="qt-item">
-         <!-- POST VERTICAL ITEM ========================= -->
-         <div class="qt-part-archive-item qt-vertical">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc">
-            <div class="qt-vi">
-             <h3 class="qt-title">
-              <a class="qt-text-shadow" href="#">
-              </a>
-             </h3>
-            </div>
-           </div>
-           <div class="qt-header-bg" data-bgimage="imagestemplate/scar-9.webp" style="opacity: 1;">
-            <img loading="lazy" alt="Featured image" height="302" src="imagestemplate/scar-9.webp" width="690"/>
-           </div>
-          </div>
-         </div>
-         <!-- POST VERTICAL ITEM END ========================= -->
-        </div>
-        <div class="qt-item">
-         <!-- POST VERTICAL ITEM ========================= -->
-         <div class="qt-part-archive-item qt-vertical">
-          <div class="qt-item-header">
-           <div class="qt-header-mid qt-vc">
-            <div class="qt-vi">
-             <h3 class="qt-title">
-              <a class="qt-text-shadow" href="#">
-              </a>
-             </h3>
-            </div>
-           </div>
-           <div class="qt-header-bg" data-bgimage="imagestemplate/elect-uni.webp" style="opacity: 1;">
-            <img loading="lazy" alt="Featured image" height="302" src="imagestemplate/elect-uni.webp" width="690"/>
-           </div>
-          </div>
-         </div>
-         <!-- POST VERTICAL ITEM END ========================= -->
-        </div>
-        
-       </div>
-      </div>
-     </div>
-     <!-- SLIDESHOW POST END ================================================== -->
-    </div>
-   </div>
-   <!-- ======================= SCHEDULE  SECTION ======================= -->
-   <hr class="qt-spacer-l" id="top-events"/>
-   <div class="qt-section qt-content-primary-light" style="background-color:#c94832">
-    <div class="qt-header-bg animate__animated animate__fadeIn animate__repeat-1 animate__headShake face" data-bgimage="imagestemplate/television.webp" id="" style="width: 50px;height: 50px;">
-     <img loading="lazy" alt="Featured image" src="imagestemplate/television.webp"/>
-    </div>
-    <div class="qt-container qt-spacer-m" id="upcoming-events" style="margin-bottom: 40px;">
-     <h3 class="qt-caption-med animate__animated animate__shakeY">
-      <span style="font-family: Roboto Mono, monospace;">
-       YOUTUBE STREAMS
-      </span>
-     </h3>
-     <hr class="qt-spacer-s"/>
-     <!-- SLIDESHOW POST ================================================== -->
-     <div class="qt-slickslider-container qt-slickslider-externalarrows" style="margin:25px">
-      <div class="row">
-       <div class="qt-slickslider qt-slickslider-multiple qt-text-shadow" data-arrows="true" data-arrowsmobile="true" data-autoplay="true" data-centermode="false" data-centermodemobile="true" data-dots="false" data-dotsmobile="false" data-infinite="true" data-infinitemobile="false" data-pauseonhover="true" data-slidestoshow="2" data-slidestoshowmobile="1" data-variablewidth="false" data-variablewidthmobile="true">
-        <div class="qt-item col-lg-6">
-         <div class="qt-part-archive-item qt-vertical">
-          <div class="videos__small__item set-bg" data-setbg="img/videos/large-item.jpg">
-           <iframe loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" height="315" src="https://www.youtube.com/embed/yXFhRCDN94E" title="YouTube video player" width="560">
-           </iframe>
-          </div>
-         </div>
-        </div>
-        <div class="qt-item col-lg-6">
-         <div class="qt-part-archive-item qt-vertical">
-          <div class="videos__small__item set-bg" data-setbg="img/videos/large-item.jpg">
-           <iframe loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" frameborder="0" height="315" src="https://www.youtube.com/embed/cORvHK9PaiQ" title="YouTube video player" width="560">
-           </iframe>
-          </div>
-         </div>
-        </div>
-       </div>
-      </div>
-     </div>
-     <!-- SLIDESHOW POST END ================================================== -->
-    </div>
-   </div>
-   <hr class="qt-spacer-m"/>
-   <div class="advertise-section" style="
-    text-align: center; 
-    padding: 40px; 
-    background-image: url('/imagestemplate/adverts.webp'); 
-    background-size: contain; 
-    background-position: center; 
-    color: white; 
-    border-radius: 10px; 
-    margin: 20px 0;">
-    <div style="
-        background-color: rgba(0, 0, 0, 0.9); 
-        padding: 20px; 
-        border-radius: 8px; 
-        display: inline-block; 
-        max-width: 90%;">
-     <h3 style="font-family:Roboto Mono, monospace; font-size: 2em; margin-bottom: 10px;color: #FFF">
-      Advertise Here
-     </h3>
-     <p style="font-family:Roboto Mono, monospace;font-size: 1.2em; margin-bottom: 20px;">
-      Reach a larger audience by advertising with us!
-     </p>
-     <a href="mailto:hello@thescarradio.com" style="display: inline-block; padding: 10px 20px; background-color: rgba(255, 165, 0, 0.8); color: #fff; text-decoration: none; font-size: 1.1em; border-radius: 5px;">
-      Contact Us
-     </a>
-    </div>
-   </div>
-   <!-- .qt-main end -->
-   <div class="qt-footer qt-footerwidgets" id="contacts">
-    <div class="qt-section qt-footer-widgets qt-content-primary-light" style="background-color:#890901">
-     <div class="qt-section qt-footer-widgets qt-content-primary-light" style="background-color:#890901">
-      <div class="qt-container" style="margin-bottom:20px">
-       <h2 class="qt-footer-logo" style="margin-top:20px;font-family: Roboto Mono, monospace;">
-        <a class="brand-logo qt-logo-text" href="mailto:info@thescarradio.com">
-         GET iN TOUCH
-        </a>
-       </h2>
-       <div style="text-align: center;">
-        <ul class="qt-menu-social" style="display: inline-block; padding: 0; margin: 0;">
-         <li class="qt-footer-logo" style="display: inline-block; margin: 0 10px;">
-          <a href="https://audiomack.com/thescarradio">
-           <i class="qticon-beatport">
-           </i>
-          </a>
-         </li>
-         <li class="qt-footer-logo" style="display: inline-block; margin: 0 10px;">
-          <a href="https://www.facebook.com/100278461731350">
-           <i class="qticon-facebook">
-           </i>
-          </a>
-         </li>
-         <li class="qt-footer-logo" style="display: inline-block; margin: 0 10px;">
-          <a href="https://www.twitter.com/scar_radio">
-           <i class="qticon-twitter">
-           </i>
-          </a>
-         </li>
-         <li class="qt-footer-logo" style="display: inline-block; margin: 0 10px;">
-          <a href="https://www.youtube.com/channel/UCjuhYkn_N8ISlYJI3TZhuNw">
-           <i class="qticon-youtube">
-           </i>
-          </a>
-         </li>
-         <li class="qt-footer-logo" style="display: inline-block; margin: 0 10px;">
-          <a href="https://instagram.com/thescarradio">
-           <i class="qticon-instagram">
-           </i>
-          </a>
-         </li>
-         <li class="qt-footer-logo" style="display: inline-block; margin: 0 10px;">
-          <a class="brand-logo qt-logo-text" href="mailto:info@thescarradio.com">
-           <i class="fas fa-envelope">
-           </i>
-          </a>
-         </li>
-        </ul>
-       </div>
-       <div>
-       </div>
-      </div>
-     </div>
-    </div>
-    <hr class="qt-spacer-s"/>
-    <div class="qt-footer-bottom qt-content-primary-dark">
-     <div class="qt-container">
-      <div class="row">
-       <div class="col s12 m12 l8">
-        Copyright
-        <a href="https://thescarradio.com">
-         thescarradio.com
-        </a>
-        | No1 ONLINE RADIO for Music, vibes, Great conversations and more...
-       </div>
-       <div class="col s12 m12 l4">
-        <ul class="qt-menu-social">
-         <li class="right">
-          <a id="myBtn" onclick="topFunction()" style="margin-left: 80%; margin-bottom:5px; cursor: pointer;" title="Go to top">
-           <i class="fa fa-arrow-up">
-           </i>
-          </a>
-         </li>
-        </ul>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div class="qt-playercontainer qt-playervolume qt-clearfix qt-content-primary" data-accentcolor="#dd0e34" data-accentcolordark="#ff0442" data-playervolume="true" data-soundmanagerurl="./components/soundmanager/swf/" data-textcolor="#ffffff" id="qtplayercontainer">
-    <div>
-     <div class="qt-header-bg" data-bgimage="imagestemplate/header-background.webp" id="playerimage">
-      <img loading="lazy" alt="Featured image" height="302" src="imagestemplate/header-background.webp" width="690"/>
-     </div>
-    </div>
-    <div class="qt-header-bg" data-bgimage="imagestemplate/frame15.webp" style="opacity:0.7">
-     <img loading="lazy" alt="Featured image" height="302" src="imagestemplate/frame15.webp" width="300"/>
-    </div>
-   </div>
-  </div>
-  <!-- PLAYER ========================= -->
-  <!-- this is for xml radio feed -->
-  <div class="hidden" data-channel="1" data-host="173.192.105.231" data-port="3540" data-style="" id="qtShoutcastFeedData">
-  </div>
-  <!-- PLAYER END ========================= -->
-  <!-- QT BODY END ================================ -->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js">
-  </script>
-  <!-- QT FOOTER SCRIPTS ================================ -->
-  <script src="js/modernizr-2.8.3-respond-1.4.2.min.js">
-  </script>
-  <script src="js/jquery.js">
-  </script>
-  <!--  JQUERY VERSION MUST MATCH WORDPRESS ACTUAL VERSION (NOW 1.12) -->
-  <script src="js/jquery-migrate.min.js">
-  </script>
-  <!--  JQUERY VERSION MUST MATCH WORDPRESS ACTUAL VERSION (NOW 1.12) -->
-  <!-- Framework -->
-  <script src="js/materializecss/bin/materialize.min.js">
-  </script>
-  <!-- Cookies for player -->
-  <script src="js/jquerycookie.js">
-  </script>
-  <!-- Slick carousel and skrollr -->
-  <script src="components/slick/slick.min.js">
-  </script>
-  <script src="components/skrollr/skrollr.min.js">
-  </script>
-  <!-- Swipebox -->
-  <script src="components/swipebox/lib/ios-orientationchange-fix.js">
-  </script>
-  <script src="components/swipebox/src/js/jquery.swipebox.min.js">
-  </script>
-  <!-- Soundmanager2 -->
-  <!--[if IE]><script src="components/soundmanager/script/excanvas.js"></script><![endif]-->
-  <script src="components/soundmanager/script/berniecode-animator.js">
-  </script>
-  <script src="components/soundmanager/script/soundmanager2-nodebug.js">
-  </script>
-  <script src="components/soundmanager/script/shoutcast.js">
-  </script>
-  <script src="components/soundmanager/templates/qtradio-player/script/qt-360player-volumecontroller.js">
-  </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js">
-  </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.43/moment-timezone-with-data.min.js">
-  </script>
-  <script src="components/soundmanager/script/schedule.js">
-  </script>
-  <!-- Popup -->
-  <script src="components/popup/popup.js">
-  </script>
-  <script src="js/qt-main.js">
-  </script>
-  <script>
-   let slideIndex = 0;
-            showSlides();
-        
-            function showSlides() {
-                let slides = document.getElementsByClassName("slide");
-                for (let i = 0; i < slides.length; i++) {
-                    slides[i].style.display = "none";  
-                }
-                slideIndex++;
-                if (slideIndex > slides.length) {slideIndex = 1}    
-                slides[slideIndex - 1].style.display = "block";  
-                slides[slideIndex - 1].classList.add("fade");
-                setTimeout(showSlides, 3000); // Change image every 3 seconds
-            }
-  </script>
-  <script>
-   function showModal(event) {
-            event.preventDefault(); // Prevent link default behavior
-            document.getElementById("privacyModal").style.display = "block";
-        }
-        
-        function closeModal() {
-            document.getElementById("privacyModal").style.display = "none";
-        }
-        
-        // Close modal when clicking outside the modal content
-        window.onclick = function(event) {
-            const modal = document.getElementById("privacyModal");
-            if (event.target === modal) {
-                modal.style.display = "none";
-            }
-        };
-        
-        //Get the button
-        var mybutton = document.getElementById("myBtn");
-        
-        // When the user scrolls down 20px from the top of the document, show the button
-        window.onscroll = function() {scrollFunction()};
-        
-        function scrollFunction() {
-          if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-            mybutton.style.display = "block";
-          } else {
-            mybutton.style.display = "none";
-          }
-        }
-        
-        // When the user clicks on the button, scroll to the top of the document
-        function topFunction() {
-          document.body.scrollTop = 0;
-          document.documentElement.scrollTop = 0;
-        }
-                
-        $( document ).ready(function() {
-        today = new Date().toLocaleDateString('en-US', { weekday: 'long' });
-        let element = document.getElementById('saturday');
-        // adding class
-        element.classList.add('active');
-        
-        $.ajax({
-            url: "https://libretime.thescarradio.com/api/live-info",
-            dataType: "jsonp", // jsonp
-            type: "GET",
-            jsonpCallback: 'processJSONPResponse', // add this property
-            contentType: "application/json; charset=utf-8",
-            success: function (result, status, xhr) {
-                console.log(result.previous)
-        
-                previousTrack = result.previous.name
-                currentTrack = result.current.name
-                nextTrack = result.next.name
-                currentShow = result.currentShow.name
-        
-                document.getElementById("currentTrackId").textContent=currentTrack;
-                document.getElementById("nextTrackId").textContent=nextTrack;
-                //alert(tracks.track_title)
-            },
-            error: function (xhr, status, error) {
-                console.log("Result: " + status + " " + error + " " + xhr.status + " " + xhr.statusText)
-            }
-        });
-        
-        });
-        
-        setInterval(function(){
-            loadMe()
-        }, 30000)
-        
-        // setInterval(function(){
-        //     getWeekly();
-        // }, 5000)
-        
-        function loadMe() {
-         $.ajax({
-                    url: "https://libretime.thescarradio.com/api/live-info",
-                    dataType: "jsonp", // jsonp
-                    type: "GET",
-                    jsonpCallback: 'processJSONPResponse', // add this property
-                    contentType: "application/json; charset=utf-8",
-                    success: function (result, status, xhr) {
-                        console.log(result.previous)
-                        previousTrack = result.previous.name
-                        currentTrack = result.current.name
-                        nextTrack = result.next.name
-                        currentShow = result.currentShow.name
-                        document.getElementById("currentTrackId").textContent=currentTrack;
-                        document.getElementById("nextTrackId").textContent=nextTrack;
-        
-                    },
-                    error: function (xhr, status, error) {
-                        console.log("Result: " + status + " " + error + " " + xhr.status + " " + xhr.statusText)
-                    }
-                });
-        
-        }
-        
-        window.requestAnimFrame = ( function() {
-        	return window.requestAnimationFrame ||
-        				window.webkitRequestAnimationFrame ||
-        				window.mozRequestAnimationFrame ||
-        				function( callback ) {
-        					window.setTimeout( callback, 1000 / 60 );
-        				};
-        })();
-  </script>
-  <!-- Make sure to include Moment and Moment Timezone -->
-  <script>
-   // Fix console.error if it's corrupted
-    if (typeof console.error !== 'function') {
-        console.error = function () {
-            console.log.apply(console, arguments);
-        };
-    }
-
-
-    // Run on DOM ready
-    $(document).ready(function () {
-        getWeekly();
-    });
-  </script>
-<!--  <script>-->
-<!--// Christmas Effects - Snowflakes and Trees-->
-<!--(function() {-->
-<!--    const snowContainer = document.createElement('div');-->
-<!--    snowContainer.className = 'christmas-snowflakes';-->
-<!--    document.body.appendChild(snowContainer);-->
-
-<!--    function createSnowflake() {-->
-<!--        const snowflake = document.createElement('div');-->
-<!--        snowflake.className = 'snowflake';-->
-<!--        snowflake.innerHTML = '❄';-->
-
-<!--        const startPos = Math.random() * window.innerWidth;-->
-<!--        const duration = Math.random() * 3 + 4;-->
-<!--        const size = Math.random() * 0.5 + 0.8;-->
-<!--        const delay = Math.random() * 5;-->
-
-<!--        snowflake.style.left = startPos + 'px';-->
-<!--        snowflake.style.fontSize = size + 'em';-->
-<!--        snowflake.style.animationDuration = duration + 's';-->
-<!--        snowflake.style.animationDelay = delay + 's';-->
-
-<!--        snowContainer.appendChild(snowflake);-->
-
-<!--        setTimeout(() => snowflake.remove(), (duration + delay) * 1000);-->
-<!--    }-->
-
-<!--    for (let i = 0; i < 50; i++) {-->
-<!--        setTimeout(() => createSnowflake(), i * 100);-->
-<!--    }-->
-
-<!--    setInterval(() => {-->
-<!--        if (document.querySelectorAll('.snowflake').length < 50) {-->
-<!--            createSnowflake();-->
-<!--        }-->
-<!--    }, 300);-->
-
-<!--    const treeLeft = document.createElement('div');-->
-<!--    treeLeft.className = 'christmas-tree tree-left';-->
-<!--    treeLeft.innerHTML = '🎄';-->
-<!--    document.body.appendChild(treeLeft);-->
-
-<!--    const treeRight = document.createElement('div');-->
-<!--    treeRight.className = 'christmas-tree tree-right';-->
-<!--    treeRight.innerHTML = '🎄';-->
-<!--    document.body.appendChild(treeRight);-->
-<!--})();-->
-<!--</script>-->
-
- <script>
-(() => {
-  const layer = document.createElement('div');
-  layer.id = 'scar-snow';
-  layer.setAttribute('aria-hidden','true');
-  for (let i=0; i<54; i++) {
-    const flake = document.createElement('span');
-    const seconds = 10 + Math.random()*13;
-    flake.textContent = i%3 ? '•' : '❄︎';
-    flake.style.cssText = `--x:${Math.random()*100}%;--size:${(i%3?7:12)+Math.random()*12}px;--alpha:${.3+Math.random()*.54};--drift:${Math.random()*90-45}px;--duration:${seconds}s;--delay:-${Math.random()*seconds}s`;
-    layer.appendChild(flake);
-  }
-  document.body.appendChild(layer);
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Scar Radio: listen live</title>
+<meta name="description" content="Listen live to The Scar Radio, the online radio station for music, vibes and great conversations.">
+<meta property="og:title" content="The Scar Radio">
+<meta property="og:description" content="Listen live: music, vibes and great conversations.">
+<meta property="og:url" content="https://thescarradio.com">
+<meta property="og:image" content="https://thescarradio.com/imagestemplate/scar-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta name="theme-color" content="#890901">
+<link rel="canonical" href="https://thescarradio.com/">
+<link rel="icon" href="/imagestemplate/scar-icon.png">
+<script>
+/* Picks the season from the visitor's own date.
+   Christmas: 1 to 27 December. New Year fireworks: 1 to 5 January. Otherwise: everyday.
+   To preview one, add ?season=christmas, ?season=newyear or ?season=everyday to the address. */
+(function () {
+  var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+  var s = m === 12 && day <= 27 ? 'christmas' : m === 1 && day <= 5 ? 'newyear' : 'everyday';
+  var p = (location.search.match(/[?&]season=(christmas|newyear|everyday)/) || [])[1];
+  document.documentElement.setAttribute('data-season', p || s);
 })();
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="/css/site.css?v=2027-1">
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1076014842681376"></script>
+</head>
+<body>
+<a class="skip" href="#schedule">Skip to schedule</a>
+<header class="top">
+  <a class="logo" href="/" aria-label="The Scar Radio, home"><img src="/imagestemplate/scar-icon.png" width="56" height="56" alt="The Scar Radio"></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+      <a href="#schedule">Schedule</a>
+      <a href="#shows">Shows</a>
+      <a href="#events">Events</a>
+      <a href="#watch">Watch</a>
+      <a href="https://audiomack.com/thescarradio" target="_blank" rel="noopener">DJ mixes</a>
+      <a href="/scar-about-us.pdf" target="_blank">About us</a>
+      <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" aria-label="Listen live">
+  <div class="hero-photo" aria-hidden="true"></div>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <p class="greeting" id="greeting" hidden></p>
+    <h1 id="headline"><span>Hear.</span> <span>Feel.</span> <span>Scar.</span></h1>
+    <div class="listen">
+      <button class="play play-big" type="button" data-play aria-label="Listen live"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><span class="i-wait" aria-hidden="true"></span></button>
+      <div class="playing">
+        <p class="on-show" data-show>Live now</p>
+        <p class="on-track" data-track>Press play to listen</p>
+        <p class="on-next" data-next hidden></p>
+      </div>
+    </div>
+    <button class="launch" id="launch" type="button" hidden>Launch a firework</button>
+  </div>
+  <div class="signal" id="signal" aria-hidden="true"></div>
+</section>
+
+<section class="schedule" id="schedule" aria-labelledby="schedule-title">
+  <div class="wrap">
+    <div class="head"><h2 id="schedule-title">Schedule</h2><p id="zone">Times are shown in your local time.</p></div>
+    <div class="days" id="days" role="tablist" aria-label="Day of the week"></div>
+    <ol class="slots" id="slots" role="tabpanel" aria-live="polite"><li class="note">Loading the schedule…</li></ol>
+  </div>
+</section>
+
+<section class="shows" id="shows" aria-labelledby="shows-title">
+  <div class="wrap head"><h2 id="shows-title">Shows</h2>
+    <div class="arrows"><button type="button" data-rail="-1" aria-label="Previous shows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-rail="1" aria-label="More shows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <ul class="rail" id="rail" tabindex="0" aria-label="Shows">
+      <li class="show" data-match="midday">
+        <img src="/imagestemplate/MIADDEYCHARGE.webp" width="400" height="712" loading="lazy" decoding="async" alt="Poster for The Scar Midday Charge">
+        <h3>The Scar Midday Charge</h3>
+        <p class="show-next" hidden></p>
+      </li>
+      <li class="show" data-match="untouched">
+        <img src="/imagestemplate/untouchednew.webp" width="400" height="500" loading="lazy" decoding="async" alt="Poster for The Scar Untouched Music">
+        <h3>The Scar Untouched Music</h3>
+        <p class="show-next" hidden></p>
+      </li>
+      <li class="show" data-match="top 10(?!.*uk)">
+        <img src="/imagestemplate/scar-top10.webp" width="440" height="440" loading="lazy" decoding="async" alt="Poster for The Scar Top 10 Nigeria">
+        <h3>The Scar Top 10 Nigeria</h3>
+        <p class="show-next" hidden></p>
+      </li>
+      <li class="show" data-match="damage">
+        <img src="/imagestemplate/scar-2.webp" width="640" height="634" loading="lazy" decoding="async" alt="Poster for Control the Damage">
+        <h3>Control the Damage</h3>
+        <p class="show-next" hidden></p>
+      </li>
+      <li class="show" data-match="full charge">
+        <img src="/imagestemplate/fullcharge.webp" width="400" height="712" loading="lazy" decoding="async" alt="Poster for The Scar Full Charge">
+        <h3>The Scar Full Charge</h3>
+        <p class="show-next" hidden></p>
+      </li>
+      <li class="show" data-match="top 10 uk|uk top 10">
+        <img src="/imagestemplate/top-shows-10.webp" width="800" height="800" loading="lazy" decoding="async" alt="Poster for The Scar Top 10 UK">
+        <h3>The Scar Top 10 UK</h3>
+        <p class="show-next" hidden></p>
+      </li>
+      <li class="show" data-match="midday">
+        <img src="/imagestemplate/scar-5.webp" width="480" height="480" loading="lazy" decoding="async" alt="Poster for Midday Charge with Ijekimora">
+        <h3>Midday Charge with Ijekimora</h3>
+        <p class="show-next" hidden></p>
+      </li>
+      <li class="show" data-match="new ?comers">
+        <img src="/imagestemplate/scar-7.webp" width="800" height="800" loading="lazy" decoding="async" alt="Poster for The Scar New Comers">
+        <h3>The Scar New Comers</h3>
+        <p class="show-next" hidden></p>
+      </li>
+      <li class="show" data-match="xtra">
+        <img src="/imagestemplate/scar-8.webp" width="720" height="713" loading="lazy" decoding="async" alt="Poster for The Scar Xtra">
+        <h3>The Scar Xtra</h3>
+        <p class="show-next" hidden></p>
+      </li>
+      <li class="show" data-match="untouched">
+        <img src="/imagestemplate/scar-gif.webp" width="440" height="440" loading="lazy" decoding="async" alt="Poster for Untouched Music: Afrobeats">
+        <h3>Untouched Music: Afrobeats</h3>
+        <p class="show-next" hidden></p>
+      </li>
+  </ul>
+</section>
+
+<section class="events" id="events" aria-labelledby="events-title">
+  <div class="wrap">
+    <h2 id="events-title">Events</h2>
+    <ul class="event-grid">
+      <!-- data-until hides an event automatically after that date -->
+      <li data-until="2026-12-25"><a href="https://electrolytes.myflextickets.com" target="_blank" rel="noopener"><img src="/imagestemplate/elect-uni.webp" width="900" height="1125" loading="lazy" alt="Electrolytes Universe, 24 December, 8pm, JBN Haus, Lagos"></a><h3>Electrolytes Universe</h3><p>24 December, 8pm, JBN Haus, Lagos</p></li>
+      <li><img src="/imagestemplate/scar-9.webp" width="432" height="432" loading="lazy" alt="Poster for The Scar Sunday Special"><h3>The Scar Sunday Special</h3><p>Sundays, 7pm</p></li>
+      <li><img src="/imagestemplate/record_jun.webp" width="900" height="899" loading="lazy" alt="The Scar Radio UK and Record Junkee, Sheffield"><h3>Scar Radio UK x Record Junkee</h3><p>Sheffield</p></li>
+      <li><img class="contain" src="/imagestemplate/scar_usa.webp" width="1000" height="562" loading="lazy" alt="The Scar Radio USA"><h3>The Scar Radio USA</h3></li>
+    </ul>
+  </div>
+</section>
+
+<section class="watch" id="watch" aria-labelledby="watch-title">
+  <div class="wrap">
+    <div class="head"><h2 id="watch-title">Watch</h2><a href="https://www.youtube.com/channel/UCjuhYkn_N8ISlYJI3TZhuNw" target="_blank" rel="noopener">All videos on YouTube</a></div>
+    <ul class="videos">
+      <li><button class="video" type="button" data-video="yXFhRCDN94E" aria-label="Play video: Vector reveals the true reason behind beef with MI and Crown of Clay to Ijekimora">
+        <img src="https://i.ytimg.com/vi/yXFhRCDN94E/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+        <h3>Vector reveals the true reason behind beef with MI and Crown of Clay to Ijekimora</h3></li>
+      <li><button class="video" type="button" data-video="cORvHK9PaiQ" aria-label="Play video: Joeboy reveals his relationship status to Ijekimora on the Midday Charge">
+        <img src="https://i.ytimg.com/vi/cORvHK9PaiQ/hqdefault.jpg" width="480" height="360" loading="lazy" alt=""><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+        <h3>Joeboy reveals his relationship status to Ijekimora on the Midday Charge</h3></li>
+    </ul>
+  </div>
+</section>
+
+<section class="advertise" id="advertise" aria-labelledby="ad-title">
+  <div class="wrap">
+    <h2 id="ad-title">Boost your brand’s reach</h2>
+    <div><p>Advertise with us and connect with thousands of listeners.</p>
+    <a class="button" href="mailto:hello@thescarradio.com?subject=Advertising%20on%20The%20Scar%20Radio">Email us about advertising</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div><h2>Get in touch</h2>
+      <p class="mail"><a href="mailto:info@thescarradio.com">info@thescarradio.com</a></p></div>
+    <nav aria-label="Social media"><ul>
+        <li><a href="https://instagram.com/thescarradio" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.youtube.com/channel/UCjuhYkn_N8ISlYJI3TZhuNw" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.twitter.com/scar_radio" target="_blank" rel="noopener">X</a></li>
+        <li><a href="https://www.facebook.com/100278461731350" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://audiomack.com/thescarradio" target="_blank" rel="noopener">Audiomack</a></li>
+    </ul></nav>
+    <nav aria-label="More"><ul>
+        <li><a href="/scar-about-us.pdf" target="_blank">About us</a></li>
+        <li><a href="/scarradio-popup.html" data-popout>Pop-out player</a></li>
+        <li><button type="button" id="privacy-open">Privacy policy</button></li>
+    </ul></nav>
+    <p class="legal">© <span id="year">2026</span> thescarradio.com. No. 1 online radio for music, vibes, great conversations and more.</p>
+  </div>
+</footer>
+
+<div class="bar away" id="bar" role="region" aria-label="Player">
+  <button class="play" type="button" data-play aria-label="Listen live"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><span class="i-wait" aria-hidden="true"></span></button>
+  <div class="bar-text"><p data-show>Live now</p><p data-track>The Scar Radio</p></div>
+  <label class="volume"><span>Volume</span><input id="volume" type="range" min="0" max="100" value="100"></label>
+  <a class="popout" href="/scarradio-popup.html" data-popout>Pop out</a>
+</div>
+
+<dialog id="privacy" aria-labelledby="privacy-title">
+  <div class="dialog-head"><h2 id="privacy-title">Privacy policy and GDPR agreement</h2><button type="button" id="privacy-close">Close</button></div>
+  <div class="dialog-body">
+<p>
+<em>
+We reserve the right to make changes to this Policy at any given time. We advise you to frequently visit this page to stay up to date with the way your information is processed.
+</em>
+</p>
+<p>
+The following Privacy Policy provides complete details about how we collect, receive and use your information. It’s important that you fully understand your relationship with us because, if you reside anywhere in the world outside of the European Union or the European Economic Area (“EU/EEA”), you agree to the terms of this Privacy Policy by listening to SCAR radio.com and/or any of our music streams.
+</p>
+<p>
+If you reside in the EU/EEA, please review the relevant Section carefully, in addition to the entire Privacy Policy, for information on specific options that apply to you.
+</p>
+<p>
+We (and, sometimes, “us,”) meaning SCAR radio.com (and its affiliate sites) receive information from and about you in several ways:
+</p>
+<ul class="wp-block-list">
+<li>
+<em>
+You provide it to us directly such as when you email us or participate in a promotion,
+</em>
+</li>
+<li>
+<em>
+We receive it from all of the devices you use to access our channels and from websites and services you may use to connect to us, and information we receive or collect from you directly
+</em>
+</li>
+<li>
+<em>
+We receive it from collection technology such as beacons or cookies.
+</em>
+</li>
+<li>
+<em>
+SCAR radio makes every effort to ensure that the information we collect about you cannot be used to identify you personally, nor can it be used to spam or target you for viruses or other types of malware.
+</em>
+</li>
+</ul>
+<p>
+SCAR radio (.com) makes every effort to ensure that the information third parties may collect about you in the course of rendering services to us cannot be used to identify you personally, nor can it be used to spam or target you for viruses or other types of malware, nor will they share any such information with other third parties.
+</p>
+<h3>
+Section 1
+</h3>
+<p>
+<strong>
+Required Information.
+</strong>
+</p>
+<p>
+<strong>
+A)
+</strong>
+We request certain information including your email address if you register with us for “news” updates on our website. This means you will automatically receive occasional SCAR radio emails announcing new features  and promotions. When you visit any page or service by SCAR radio and listen to our channels, we and some third parties still collect certain non-personal information about you.  Listeners agree automatically to our Terms and our Privacy Policy by listening to our channels. The information we collect cannot be used to identify you personally, nor can it be used to spam or target you for viruses or other types of malware. Information provided voluntarily by you to SCAR radio (or third parties acting on our behalf) also receive information about you whenever you voluntarily choose to email us, participate in a poll or survey, or respond to an advertisement appearing on our channels. For example, we collect information about you if you choose to submit music to us.
+</p>
+<p>
+Your Listening History: We also keep track of connected devices owned by Listener’s listening activity including the channels you listen to and how long you listen to our channels. In addition, we keep track of data necessary to create and maintain your “Favorite Shows”  if you have chosen to create one on our official app or any of the third party apps that allow such an action.
+</p>
+<p>
+<strong>
+B) Technical Information.
+</strong>
+</p>
+<p>
+We also may collect listeners non-personally identifiable technical information through the use of log files on web and application servers that automatically create log files that can include your IP address, browser type, Internet service provider, date/time stamps, MAC address, file requested and other usage information although this information will be safeguarded and not be available to third parties other than for statistical purposes.
+</p>
+<p>
+SCAR radio WILL NOT sell your information to anyone.
+</p>
+<p>
+<strong>
+C) Information about Your Devices.
+</strong>
+</p>
+<p>
+We may gather information about various smart devices, computers and browsers stored on our servers including Internet Protocol (IP) address, browser type and other related hardware or software information. If you access SCAR radio from a mobile phone, tablet, automobile or other electronic device, we may collect and store information such as device type, operating system version and type, unique identifiers (such as Android Advertising ID, VIN, MAC address, and IDFA), carrier, and other related information for that device.
+</p>
+<p>
+<strong>
+D) Promotions and Contact Information.
+</strong>
+</p>
+<p>
+SCAR radio occasionally sponsors contests or promotions through advertisers or affiliate collaborations, that, should you choose to participate, require you to become a registered listener. We will collect certain contact information including your name, mailing address and phone numbers. Each contest or promotion is governed by its own terms and conditions in addition to this Policy and, if you choose to participate, you should also review the contest or promotion’s terms and conditions prior to becoming a registered listener.
+</p>
+<p>
+SCAR radio (.com) makes every effort to ensure that the information we collect about you cannot be used to identify you personally, nor can it be used to spam or target you for viruses or other types of malware.
+</p>
+<p>
+<strong>
+E) Information Collected from Third Parties
+</strong>
+</p>
+<p>
+What is Third Party Information?
+</p>
+<p>
+SCAR radio (.com) may collect or receive information about you from third parties (i.e., firms not directly owned by or affiliated with us, but with which we have an agreement relationship) and store it on our servers with other information we may have already collected or received from you.
+</p>
+<p>
+These third parties include
+</p>
+<ul class="wp-block-list">
+<li>
+<em>
+Marketing companies and data providers that create, maintain and distribute professional marketing lists or segments, or maintain and distribute marketing or similar data.
+</em>
+</li>
+<li>
+<em>
+Companies that work with us to serve advertising by collecting and maintaining information on customers and who may provide SCAR radio (.com) with information about those customers, so that we can more effectively serve advertisements and marketing offers to you.
+</em>
+</li>
+<li>
+<em>
+Service firms that we hire to provide or make available advertising, features and functionality through our channels or assist with email campaigns.
+</em>
+</li>
+<li>
+<em>
+Social media websites (e.g, Facebook), applications or services that you use, or firms that interact on social media websites on our behalf through them, who we may permit to interact through SCAR radio (.com) and who may provide helpful personalisation or information.
+</em>
+</li>
+</ul>
+<p>
+We may also use Google Analytics Advertising features to collect  information using Google identifiers, in addition to information collected through standard Google Analytics implementation.
+</p>
+<p>
+SCAR radio (.com) will never identify listeners or facilitate the merging of potentially identifiable information with non-personally identifiable information, collected through any Google advertising product or feature, nor will we distribute data that Google provides to us.
+</p>
+<p>
+SCAR radio (.com) assumes no responsibility or liability in the event a partner or other unaffiliated entity collects uses or shares any information about you in violation of its own privacy policy, our agreement with it or any other applicable laws, rules or regulations.
+</p>
+<h3>
+Section 2
+</h3>
+<p>
+<strong>
+Information Collected from Technology
+</strong>
+</p>
+<p>
+<strong>
+A) First Party Cookies.
+</strong>
+</p>
+<p>
+SCAR radio (.com), like most Internet-based services, uses different kinds of  “cookies” to improve our service and to make your listening experience and use of our website more user-friendly The information we gather from first-party cookies is used entirely to improve our level of service and listening experience, track your return visits to our website and to our advertisers’ websites, authenticate you, collect and aggregate statistical information about all of our listeners, manage multiple instances of our music listening service in a single browser and, finally, identify the date and time you visited our website, updated your current IP address and identify the page or site that referred you to SCAR radio (.com)
+</p>
+<p>
+A first-party cookie can be either a “session cookie” or a “persistent cookie.” Session cookies expire automatically when you close your browser, but persistent cookies remain on your hard drive for an extended period of time. You may control the use of persistent cookies through your browser’s tools or help sections, but your rejection of the use of first-party cookies may limit your full use and enjoyment of SCAR radio (.com).
+</p>
+<p>
+<strong>
+B) Third Party Cookies.
+</strong>
+</p>
+<p>
+“Third-party cookies” are placed on listeners hard drives by advertisers and our third-party advertising partners who deliver ads to you on our website. These firms use third-party cookies to collect information about you including the number of times that you have seen an ad, whether you interacted with it, and to provide you with interest-based ads. You may control the use of third-party cookies using your browser’s tools or help sections, but we have no access to or control over third-party cookies placed on your hard drive by advertisers or third-party advertising partners.
+</p>
+<p>
+<strong>
+C) Beacons and Tracking Pixels.
+</strong>
+</p>
+<p>
+“Beacons” or “tracking pixels” are one-pixel by one-pixel images embedded on HTML content though are not  used by SCAR radio
+</p>
+<p>
+<strong>
+D) Local Storage.
+</strong>
+</p>
+<p>
+We may use “local storage” to keep track of the song playing when your browser window intermittently reloads, and our statistical third-party partners detect your bandwidth speed for optimal audio playback. Your browser may implement HTML5 local storage under its own protocols, along with the ability to manage content stored within this local storage. You may review your browser’s privacy settings to manage the content stored in your HTML5 local storage.
+</p>
+<h3>
+Section 3
+</h3>
+<p>
+<strong>
+Data Collection
+</strong>
+</p>
+<p>
+A) Information Collected by SCAR radio (.com)
+</p>
+<p>
+In General. In the case of listeners, we may use information and other data we collect about you (or some combination of date and/or information we can extrapolate from the totality of date and/or information we gather) and use it as follows to:
+</p>
+<ul class="wp-block-list">
+<li>
+<em>
+Create and facilitate seamless listening to music.
+</em>
+</li>
+<li>
+<em>
+Personalize or target content to you so that what you see is relevant to you.
+</em>
+</li>
+<li>
+<em>
+Use tracking data and aggregate listener demographics to analyze and measure website and channel usage and patterns to continuously build and/or improve your listening experience.
+</em>
+</li>
+<li>
+<em>
+Send you information (including emails about our latest developments and features, as well as information about support and other relevant activities) that you have previously agreed to receive.
+</em>
+</li>
+<li>
+<em>
+Report listening information, we only collect the information in bullet points  2, 3 and 4, above, but any such information is non-personal and cannot be used in any way to identify you personally.
+</em>
+</li>
+</ul>
+<p>
+<strong>
+B) Your Email Address.
+</strong>
+</p>
+<p>
+SCAR radio (.com) will never give or sell a listener’s email address to other companies or persons for their own marketing purposes. However, we may use your email address in the event that we need to inform you about technical issues, service updates or promotions that you have previously agreed to receive..
+</p>
+<p>
+Section 4)
+</p>
+<p>
+<strong>
+Information Collected by Third Parties
+</strong>
+</p>
+<p>
+A) In General.
+</p>
+<p>
+SCAR radio will never share your personally identifiable information with third parties other than to:
+</p>
+<ul class="wp-block-list">
+<li>
+<em>
+Comply when you have clicked “yes” in response to a message that specifically provides that your email address or other information.
+</em>
+</li>
+<li>
+<em>
+Permit you to participate in review or other forms of communication which you have elected to make public,
+</em>
+</li>
+<li>
+<em>
+Measure and analyze your use of SCAR radio (.com) by us internally or by third-party firms to measure how long and how frequently you are using SCAR radio (.com) so that our advertising partners can measure advertising effectiveness, provided that any such measurement does not require, nor do we provide, any personally identifiable information about you to such third-party firms. We also take all reasonable precautions to ensure that any third party that handles non-personally identifiable information we collect cannot identify you personally, nor can such information be used to spam or target you for viruses or other types of malware.
+</em>
+</li>
+</ul>
+<p>
+<strong>
+B) Your Personally Identifiable Information.
+</strong>
+</p>
+<p>
+SCAR radio (.com) will never share a Listener’s personally identifiable information with third parties other than as specifically set forth in the Policy. There are rare cases, however, where we may share personally identifiable information if we need to:
+</p>
+<ul class="wp-block-list">
+<li>
+Protect against fraud or facilitate risk management,
+</li>
+<li>
+Comply with the law, legal proceedings or court orders,
+</li>
+<li>
+Ensure the safety or security of SCAR radio (.com) listeners, SCAR radio (.com) or even members of the general public in extenuating or urgent circumstances.
+</li>
+<li>
+Protect and defend SCAR radio (.com)  legal and contractual rights or the legal rights of our business or advertising partners or affiliates.
+</li>
+</ul>
+<p>
+<strong>
+C) Your Device(s) Data.
+</strong>
+</p>
+<p>
+SCAR radio (.com) may share information about the devices you use to listen to use with third-party vendors such as advertising partners or service providers.
+</p>
+<p>
+This information may be shared so that we can track advertising conversion events, estimate our number of unique listeners, detect fraudulent activity, debug our service and provide you with more relevant advertising.
+</p>
+<p>
+If you use an iOS-based device to access SCAR radio (.com), you may be able to limit them by enabling “Limit Ad Tracking” at
+</p>
+<p>
+Similarly, if you use an Android-based device, you may be able to limit them by visiting
+</p>
+<p>
+<strong>
+D) Anonymised Aggregated Data.
+</strong>
+</p>
+<p>
+While our use of anonymised, non-personally identifiable information is not subject to restrictions under the Policy, SCAR radio (.com) may use anonymised, non-personally identifiable information aggregated from your and other listeners’ personal information to share with third parties, advertising and business partners. This information may include un-identified demographic data, information about the devices from which SCAR radio (.com) is accessed, un-identified location information, and information about the artists, songs listened to. We may use this information to analyze listening patterns or usage, improve your listening experience.
+</p>
+<p>
+<strong>
+E) SCAR radio (.com) Feedback, Interaction and Surveys
+</strong>
+</p>
+<p>
+If you provide or post information, observations or opinions on any of our social media platforms or listener participation, any such information, observations or opinions can be read, collected and used by others who access them as they are regarded by those platforms as public domain, through have their own policies and procedures.. You are entirely responsible for the content of them. In the event that you request such information to be removed, we will attempt to do so, but in certain cases SCAR radio (.com) may be unable to remove this information.
+</p>
+<p>
+<strong>
+F) Data Integrity, Protection and Links to Other Websites
+</strong>
+</p>
+<p>
+No Listener’s personally identifiable information will ever be used by us for purposes not specifically outlined in this Policy. We will take all reasonable measures to ensure that all of your personally identifiable information collected, processed or stored is protected from corruption, misuse or destruction and is always used solely for the purpose it was collected.
+</p>
+<p>
+<strong>
+G) Other Websites’ Links.
+</strong>
+</p>
+<p>
+Some ads on our website may include links to other websites that we do not control and whose privacy policies may be more lenient than those outlined in this Policy. If you submit personal information to these websites, the privacy statements and/or terms and policies of these websites will control their use of your personal information. You are encouraged to familiarize yourself with the policies of any website you visit.
+</p>
+<p>
+Section 5)
+</p>
+<p>
+<strong>
+Listeners Residing in the EU/EEA
+</strong>
+</p>
+<p>
+In General. If you reside in the EU/EEA, you have data protection options that you can exercise regarding the protection of your personal information, including the right to prohibit SCAR radio (.com) (and the third parties that work with us to collect information like Google Analytics) from collecting information about you, the right to request (i) access to personal data that we collect about you, (ii) that we amend or update your personal information if it is inaccurate or incomplete, (iii) deletion of your personal information, (iv) that we cease collection your personal information on grounds relating to your personal situation, and (v) a copy of your personal data in electronic format and the right to transmit that personal data for use in another party’s service. You may still access and listen to SCAR radio (.com) Audio Streams, but if you elect to prohibit us or our partners from collecting information about you (as described earlier in this Policy),what we serve to you will be less relevant and certain other services may be compromised or become unavailable. Your options and the mechanisms for selecting them are described below.
+</p>
+<p>
+<strong>
+A) If you reside in the EU/EEA
+</strong>
+</p>
+<p>
+As a listener, you may continue under the terms of this Policy which permits us to store your information permitting you to receive information from us, etc, but you must affirmatively elect your data protection options but you must still affirmatively select your data protection options when you access our site.
+</p>
+<p>
+<strong>
+B) Outside of the EU/EEA.
+</strong>
+</p>
+<p>
+If you affirmatively elect to permit us to collect information about you in accordance with this Policy so that we can serve relevant information to you, some or all of the data collected in this regard will be transferred outside of and/or stored on servers in jurisdictions outside of the EU/EEA. Similarly, information we receive from users residing in the EU/EEA who nonetheless elect to prohibit the collection of their personal information may also have certain data transferred outside of and/or stored on servers in jurisdictions outside of the EU/EEA.
+</p>
+<p>
+<strong>
+C) Listeners Outside of the United States Not Residing in the EU and EEA
+</strong>
+</p>
+<p>
+SCAR radio (.com) permits non-US persons to use and enjoy our service. However, this means that the information you submit to us may be transferred to the U. S. and processed by servers located in the U. S. (or other jurisdictions) and used by us in conformity with and for the purposes set forth in this Policy. If you are not a resident of the U. S. and do not reside in the EU/EEA, you hereby consent and agree that SCAR radio (.com) may collect, process, use and store your information in conformity with this Policy, outside of your resident jurisdiction. In addition, U.S. laws and the laws of other jurisdictions where we or third parties may store information may provide different or more lenient levels of protection for your information than the laws of your resident jurisdiction.
+</p>
+<p>
+<strong>
+D) Changes to the Privacy Policy
+</strong>
+</p>
+<p>
+We continually evaluate our Privacy Policy and use all reasonable efforts to maintain policies within or superior to standard industry practice. Any material revisions to this Policy that we make from time-to-time will be posted upon their effective date and we may, at our sole discretion, notify our listeners of any revisions by email sent to the address you provided to us or by a general posting on our website. Unless an email or general posting provides otherwise, any revisions to this Policy will be effective immediately for new listeners and, in the event that  SCAR radio (.com) has chosen to notify our listeners by email, fifteen (15) calendar days following the date of the email or general posting announcing such revision to the Policy.
+</p>
+  </div>
+</dialog>
+<p class="sr" id="status" role="status"></p>
+<audio id="audio" preload="none"></audio>
+<script src="/js/site.js?v=2027-1" defer></script>
 <script defer src="/m.js"></script>
 </body>
 </html>
