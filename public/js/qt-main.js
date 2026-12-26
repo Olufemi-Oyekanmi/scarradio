@@ -284,10 +284,42 @@
 				bgattachment = "static";
 			}
 			if (bg !== '') {
-				that.css({
-					"background-image": "url(" + bg + ")",
-					"background-attachment": bgattachment
-				});
+				that.css("background-attachment", bgattachment);
+				// Load each section's backgrounds just before it scrolls into view.
+				var section = that.closest(".qt-section, .qt-pageheader")[0] || this;
+				if (!("IntersectionObserver" in window)) {
+					that.css("background-image", "url(" + bg + ")");
+				} else if (!section.qtBgWatched) {
+					section.qtBgWatched = true;
+					new IntersectionObserver(function(entries, observer) {
+						if (!entries.some(function(e) { return e.isIntersecting; })) { return; }
+						observer.disconnect();
+						var load = function(items) {
+							items.find("[data-bgimage]").addBack("[data-bgimage]").each(function() {
+								var url = $(this).attr("data-bgimage");
+								if (url && !this.qtBgLoaded) {
+									this.qtBgLoaded = true;
+									$(this).css("background-image", "url(" + url + ")");
+								}
+							});
+						};
+						var all = $(section).find("[data-bgimage]").addBack("[data-bgimage]");
+						load(all.filter(function() { return !$(this).closest(".slick-slide").length; }));
+						// In carousels, load the slides on show plus the next one either side.
+						$(section).find(".slick-slider").each(function() {
+							var slider = $(this);
+							var near = function() {
+								var box = slider[0].getBoundingClientRect();
+								load(slider.find(".slick-slide").filter(function() {
+									var r = this.getBoundingClientRect();
+									return r.width && r.right > box.left - r.width - 1 && r.left < box.right + r.width + 1;
+								}));
+							};
+							near();
+							slider.on("setPosition afterChange", near);
+						});
+					}, { rootMargin: "250px 0px" }).observe(section);
+				}
 			}
 		});
 		$(targetContainer + " [data-bgcolor]").each(function(i, c) {
