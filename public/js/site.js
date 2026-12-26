@@ -188,8 +188,12 @@
   arrows.forEach(function (b) { b.addEventListener('click', function () { rail.scrollBy({ left: b.dataset.rail * rail.clientWidth * .75, behavior: calm ? 'auto' : 'smooth' }); }); });
   rail.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); addEventListener('load', ends); ends();
 
-  /* Events that have finished */
-  all('[data-until]').forEach(function (e) { if (key(new Date()) > e.dataset.until) e.remove(); });
+  /* Events that have finished move to Past events, without their ticket link */
+  all('#events [data-until]').forEach(function (e) {
+    if (key(new Date()) <= e.dataset.until) return;
+    var link = e.querySelector('a'); if (link) link.replaceWith.apply(link, link.childNodes);
+    $('#past-events').prepend(e);
+  });
 
   /* Videos load only when someone presses play */
   all('.video').forEach(function (b) {
@@ -222,6 +226,17 @@
   }
 
   /* end of homepage-only code */ }
+
+  /* Headline: split into letters so they can move like a sound wave. Screen readers get the whole words. */
+  function letters() {
+    var h = $('h1'), n = 0; if (!h || h.getAttribute('aria-label')) return;
+    h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+    h.querySelectorAll('span').forEach(function (word) {
+      var t = word.textContent; word.textContent = ''; word.setAttribute('aria-hidden', 'true');
+      t.split('').forEach(function (c) { var b = document.createElement('b'); b.textContent = c; b.style.setProperty('--n', n++); word.appendChild(b); });
+    });
+  }
+  if (season !== 'newyear' || !$('#headline')) letters();
 
   /* Signal bars, shaped like the logo */
   var sig = $('#signal'), count = innerWidth < 760 ? 44 : 110;
@@ -259,7 +274,7 @@
   }
 
   if (season === 'newyear') {
-    $('#headline').innerHTML = '<span>Happy</span> <span>New</span> <span>Year</span>';
+    $('#headline').innerHTML = '<span>Happy</span> <span>New</span> <span>Year</span>'; letters();
     var y = new Date(); $('#greeting').textContent = 'Welcome to ' + (y.getMonth() === 11 ? y.getFullYear() + 1 : y.getFullYear()) + ' from The Scar Radio'; $('#greeting').hidden = false;
     var FIRE = ['#ff4a36', '#ffcb00', '#1dcaf7', '#c5e740', '#f96bb9', '#ffffff', '#fc8811'], rockets = [], sparks = [], wait = 0, shown = 0;
     var pick = function () { return FIRE[Math.floor(Math.random() * FIRE.length)]; };
