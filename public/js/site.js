@@ -250,16 +250,17 @@
 
   /* Seasons */
   function loop(canvas, step, area) {
+    var mine = season;
     var g = canvas.getContext('2d'), w, h, last = 0, seen = true, id = 0;
-    function size() { var r = Math.min(devicePixelRatio || 1, 1.5); w = canvas.clientWidth; h = canvas.clientHeight; canvas.width = w * r; canvas.height = h * r; g.setTransform(r, 0, 0, r, 0, 0); }
+    function size() { w = canvas.clientWidth; h = canvas.clientHeight; var r = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(3.6e6 / (w * h || 1))); canvas.width = w * r; canvas.height = h * r; g.setTransform(r, 0, 0, r, 0, 0); }
     function run(t) { id = 0; var dt = Math.min(.05, (t - last) / 1000 || .016); last = t; step(g, w, h, dt, t); go(); }
-    function go() { if (!id && seen && !document.hidden) id = requestAnimationFrame(run); }
+    function go() { if (!id && seen && !document.hidden && season === mine) id = requestAnimationFrame(run); }
     size(); addEventListener('resize', size); document.addEventListener('visibilitychange', go);
     if (area && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; go(); }).observe(area);
     go();
   }
 
-  if (season === 'christmas') {
+  function christmas() {
     if (!calm) {
       var sky = document.createElement('canvas'); sky.id = 'snow'; sky.setAttribute('aria-hidden', 'true'); document.body.appendChild(sky);
       var flakes = []; for (i = 0; i < (innerWidth < 760 ? 26 : 60); i++) flakes.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.8, v: 22 + Math.random() * 42, s: Math.random() * 6 });
@@ -273,42 +274,98 @@
     }
   }
 
-  if (season === 'newyear') {
-    $('#headline').innerHTML = '<span>Happy</span> <span>New</span> <span>Year</span>'; letters();
-    var y = new Date(); $('#greeting').textContent = 'Welcome to ' + (y.getMonth() === 11 ? y.getFullYear() + 1 : y.getFullYear()) + ' from The Scar Radio'; $('#greeting').hidden = false;
-    var FIRE = ['#ff4a36', '#ffcb00', '#1dcaf7', '#c5e740', '#f96bb9', '#ffffff', '#fc8811'], rockets = [], sparks = [], wait = 0, shown = 0;
+  function newyear() {
+    headline(['Happy', 'New', 'Year']);
+    var y = new Date(), year = String(y.getMonth() === 11 ? y.getFullYear() + 1 : y.getFullYear());
+    var FIRE = ['#ff4a36', '#ffcb00', '#1dcaf7', '#c5e740', '#f96bb9', '#ffffff', '#fc8811'], rockets = [], sparks = [], flashes = [], digits = null, wait = 0, shown = 0, nextYear = .5;
+    var cv = $('#fireworks'), hero = $('.hero');
     var pick = function () { return FIRE[Math.floor(Math.random() * FIRE.length)]; };
-    var fire = function (w, h, x) { rockets.push({ x: x || w * (.08 + Math.random() * .84), y: h, to: h * (.1 + Math.random() * .38), v: h * (.85 + Math.random() * .3), c: pick() }); };
-    var burst = function (r, h) {
-      var n = innerWidth < 760 ? 60 : 110, power = h * (.2 + Math.random() * .16), ring = Math.random() < .3, two = pick();
+    var sea = function () { return $('#signal').clientHeight; };
+    var fire = function (w, h, x) { rockets.push({ x: x || w * (.06 + Math.random() * .88), y: h * .8, to: h * (.08 + Math.random() * .36), v: h * (.7 + Math.random() * .3), c: pick() }); };
+    var burst = function (r, w, h) {
+      var n = w < 760 ? 70 : 130, power = Math.min(h * .42, w * .5) * (.45 + Math.random() * .4), kind = Math.random(), two = pick();
+      flashes.push({ x: r.x, y: r.y, r: power * 1.3, l: 1, c: r.c });
       for (var k = 0; k < n; k++) {
-        var a = Math.PI * 2 * k / n + Math.random() * .08, s = power * (ring ? .95 + Math.random() * .1 : Math.sqrt(Math.random()) * 1.1);
-        sparks.push({ x: r.x, y: r.y, a: Math.cos(a) * s, b: Math.sin(a) * s, l: 1, d: .45 + Math.random() * .35, c: k % 3 ? r.c : two });
+        var a = Math.PI * 2 * k / n + Math.random() * .08, s = power * (kind < .25 ? .95 + Math.random() * .1 : Math.sqrt(Math.random()) * 1.1);
+        sparks.push({ x: r.x, y: r.y, a: Math.cos(a) * s, b: Math.sin(a) * s, l: 1, d: (kind > .75 ? .28 : .45) + Math.random() * .3, c: kind > .75 ? '#ffd27a' : k % 3 ? r.c : two });
       }
     };
-    var cv = $('#fireworks'), hero = $('.hero');
+    /* The year, written in sparks. Beside the headline on wide screens, above it on upright ones. */
+    var write = function (w, h) {
+      var tall = w <= 760 && h > w, side = !tall && w > h * .95, wide = side ? w * .43 : tall ? Math.min(w * .84, h * (h < 600 ? .42 : .62)) : w * .7, c = document.createElement('canvas'), g = c.getContext('2d'), pts = [];
+      c.width = 400; c.height = 130; g.font = '900 120px Archivo, "Arial Black", sans-serif'; try { g.fontStretch = 'expanded'; } catch (e) {}
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(year, 200, 70, 396);
+      var d = g.getImageData(0, 0, 400, 130).data, gap = w < 760 ? 8 : 6, k = wide / 400, ox = side ? w * .745 : w * .5, oy = side ? h * .27 : tall ? h * (h < 600 ? .09 : .14) : h * .17;
+      for (var py = 2; py < 130; py += gap) for (var px = 2; px < 400; px += gap) if (d[(py * 400 + px) * 4 + 3] > 120)
+        pts.push({ x: ox + (px - 200) * k, y: oy + (py - 65) * k, c: ['#ffcb00', '#ffe9a8', '#ff8a5c', '#f96bb9'][Math.min(3, Math.floor(px / 100))], p: Math.random() * 6 });
+      return { pts: pts, x: ox, y: oy, t: 0, r: Math.max(1.6, gap * k * .27) };
+    };
+    var drawYear = function (g, o, h) {
+      var out = Math.min(1, o.t / .8), e = 1 - Math.pow(1 - out, 3), end = Math.max(0, o.t - 6), fade = Math.max(0, 1 - end / 1.6);
+      o.pts.forEach(function (p) {
+        var x = o.x + (p.x - o.x) * e, yy = o.y + (p.y - o.y) * e + end * end * h * .09 * (.6 + p.p / 8), tw = .72 + .28 * Math.sin(o.t * 7 + p.p * 3);
+        g.fillStyle = p.c; g.globalAlpha = .1 * fade; g.beginPath(); g.arc(x, yy, o.r * 3.2, 0, 7); g.fill();
+        g.globalAlpha = tw * fade; g.beginPath(); g.arc(x, yy, o.r, 0, 7); g.fill();
+      });
+      g.globalAlpha = 1; return fade > 0;
+    };
+    var glow = function (g, f) {
+      var q = g.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r); q.addColorStop(0, f.c); q.addColorStop(1, 'transparent');
+      g.globalAlpha = f.l * .32; g.fillStyle = q; g.fillRect(f.x - f.r, f.y - f.r, f.r * 2, f.r * 2); g.globalAlpha = 1;
+    };
     if (calm) {
-      var g0 = cv.getContext('2d'); cv.width = cv.clientWidth; cv.height = cv.clientHeight;
-      [[.2, .25], [.45, .16], [.36, .5]].forEach(function (p) { for (var k = 0; k < 48; k++) { var a = Math.PI * k / 24; g0.strokeStyle = FIRE[k % FIRE.length]; g0.lineWidth = 2; g0.beginPath(); g0.moveTo(cv.width * p[0] + Math.cos(a) * 34, cv.height * p[1] + Math.sin(a) * 34); g0.lineTo(cv.width * p[0] + Math.cos(a) * 78, cv.height * p[1] + Math.sin(a) * 78); g0.stroke(); } });
+      var still = function () {
+        if (season !== 'newyear') return;
+        var g0 = cv.getContext('2d'), w0 = cv.width = cv.clientWidth, h0 = cv.height = cv.clientHeight, o = write(w0, h0); o.t = 2; drawYear(g0, o, h0);
+        [[.1, .16], [.42, .1], [.95, .45]].forEach(function (p, n) { for (var k = 0; k < 48; k++) { var a = Math.PI * k / 24, x = w0 * p[0], y0 = h0 * p[1]; g0.strokeStyle = FIRE[(k + n) % FIRE.length]; g0.lineWidth = 2; g0.beginPath(); g0.moveTo(x + Math.cos(a) * 30, y0 + Math.sin(a) * 30); g0.lineTo(x + Math.cos(a) * 66, y0 + Math.sin(a) * 66); g0.stroke(); } });
+      };
+      still(); addEventListener('resize', still);
     } else {
       loop(cv, function (g, w, h, dt) {
         g.clearRect(0, 0, w, h); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
-        wait -= dt; shown += dt;
-        if (wait <= 0 && sparks.length < 1500) { fire(w, h); if (Math.random() < .35) fire(w, h); wait = shown < 9 ? .3 + Math.random() * .35 : 1 + Math.random() * 1.3; }
+        wait -= dt; shown += dt; nextYear -= dt;
+        if (wait <= 0 && sparks.length < 1500) { fire(w, h); if (Math.random() < .35) fire(w, h); wait = shown < 9 ? .35 + Math.random() * .4 : .9 + Math.random() * 1.2; }
+        if (nextYear <= 0) { digits = write(w, h); flashes.push({ x: digits.x, y: digits.y, r: w * .35, l: 1.4, c: '#ffcb00' }); nextYear = 13; }
+        flashes = flashes.filter(function (f) { f.l -= dt * 1.5; if (f.l <= 0) return false; glow(g, f); return true; });
         rockets = rockets.filter(function (r) {
-          r.y -= r.v * dt; g.strokeStyle = r.c; g.lineWidth = 2.5; g.beginPath(); g.moveTo(r.x, r.y + h * .06); g.lineTo(r.x, r.y); g.stroke();
-          if (r.y > r.to) return true; burst(r, h); return false;
+          r.y -= r.v * dt; g.strokeStyle = r.c; g.lineWidth = 2.5; g.beginPath(); g.moveTo(r.x, r.y + h * .05); g.lineTo(r.x, r.y); g.stroke();
+          if (r.y > r.to) return true; burst(r, w, h); return false;
         });
         var drag = Math.pow(.22, dt);
         sparks = sparks.filter(function (s) {
           s.a *= drag; s.b = s.b * drag + h * .1 * dt; s.x += s.a * dt; s.y += s.b * dt; s.l -= s.d * dt;
           if (s.l <= 0) return false;
-          g.globalAlpha = s.l; g.strokeStyle = s.c; g.lineWidth = 1 + s.l * 1.8; g.beginPath(); g.moveTo(s.x - s.a * .09, s.y - s.b * .09); g.lineTo(s.x, s.y); g.stroke(); return true;
+          g.globalAlpha = Math.min(1, s.l * 1.3); g.strokeStyle = s.c; g.lineWidth = 1.2 + s.l * 2.2; g.beginPath(); g.moveTo(s.x - s.a * .1, s.y - s.b * .1); g.lineTo(s.x, s.y); g.stroke(); return true;
         });
         g.globalAlpha = 1;
+        if (digits) { digits.t += dt; if (!drawYear(g, digits, h)) digits = null; }
+        /* The sky, upside down in the water */
+        var deep = sea(), line = h - deep, r = cv.width / w; g.clearRect(0, line, w, deep);
+        g.globalAlpha = .55; g.save(); g.translate(0, h); g.scale(1, -1); g.drawImage(cv, 0, 0, cv.width, line * r, 0, 0, w, deep); g.restore(); g.globalAlpha = 1;
       }, hero);
       $('#launch').hidden = false;
-      $('#launch').addEventListener('click', function () { for (var k = 0; k < 4; k++) setTimeout(function () { fire(hero.clientWidth, hero.clientHeight); }, k * 130); });
+      $('#launch').onclick = function () { for (var k = 0; k < 4; k++) setTimeout(function () { fire(hero.clientWidth, hero.clientHeight); }, k * 130); };
     }
   }
+
+  function headline(words) {
+    var h = $('#headline'); h.removeAttribute('aria-label'); h.textContent = '';
+    words.forEach(function (w) { var e = document.createElement('span'); e.textContent = w; h.append(e, ' '); });
+    letters();
+  }
+  function start() { if (season === 'christmas') christmas(); if (season === 'newyear') newyear(); }
+  start();
+
+  /* The season changes by itself at midnight, without stopping the radio */
+  function turnover() {
+    var next = window.scarSeason(); if (next === season) return;
+    if (season === 'christmas' && $('#snow')) $('#snow').remove();
+    if (season === 'newyear') { $('#launch').hidden = true; headline(['Hear.', 'Feel.', 'Scar.']); }
+    season = next; root.setAttribute('data-season', season); start();
+  }
+  (function midnight() {
+    var d = new Date(), t = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+    setTimeout(function () { turnover(); midnight(); }, t - d + 50);
+  })();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) turnover(); });
 })();
