@@ -56,6 +56,11 @@ h1{font-size:clamp(4rem,min(13vw,18.5vh),11.5rem);line-height:.84;text-shadow:0 
 .is-playing .signal i{animation:beat var(--t) ease-in-out var(--d) infinite alternate}
 @keyframes beat{0%{transform:scaleY(.08)}35%{transform:scaleY(calc(var(--h)*1.1))}60%{transform:scaleY(calc(var(--h)*.45))}100%{transform:scaleY(calc(var(--h)*1.5))}}
 
+/* Slim advertising strip above the schedule */
+.promo{background:var(--orange);color:#000;padding-block:22px}.promo :focus-visible{outline-color:#000;box-shadow:none}
+.promo .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 32px}.promo-title{font-weight:900;font-stretch:125%;font-size:clamp(1.4rem,2.3vw,2rem);line-height:1.05;letter-spacing:-.02em}
+.promo .button{margin:0 0 0 auto;padding:12px 20px}
+
 /* Schedule */
 .schedule{background:var(--salmon);color:#000;padding-block:clamp(56px,8vw,112px)}.schedule :focus-visible{outline-color:#000;box-shadow:none}
 .days{display:grid;grid-template-columns:repeat(7,1fr);margin-top:36px;border-bottom:3px solid #000}
@@ -121,6 +126,6 @@ dialog{width:min(760px,calc(100% - 32px));max-height:86vh;padding:0;border:0;bac
 .hero{min-height:calc(100svh - 72px)}.hero-text{padding-bottom:96px;padding-top:30svh}h1{font-size:clamp(3.6rem,19.5vw,7rem)}[data-season=newyear] h1{font-size:clamp(3.2rem,17vw,6.5rem)}
 .days small{font-size:.75rem}.days button{font-size:.9375rem;padding-inline:0}
 .slot{grid-template-columns:10px 1fr auto;padding-block:12px}.slot::before{grid-row:1/3;margin-block:-12px}.slot h3{grid-column:2/4;padding:2px 12px 0 0}.slot.live{min-height:112px}
-.videos,.advertise .wrap{grid-template-columns:1fr}.contact .wrap{grid-template-columns:1fr 1fr}.contact .wrap>div{grid-column:1/-1}
+.promo .button{margin:6px 0 0}.videos,.advertise .wrap{grid-template-columns:1fr}.contact .wrap{grid-template-columns:1fr 1fr}.contact .wrap>div{grid-column:1/-1}
 .launch{margin-top:18px;padding:9px 16px}.volume{display:none}.show{width:min(78vw,300px)}.show img{width:100%;height:auto}.rail{align-items:end}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.is-playing .signal i{animation:none}}
