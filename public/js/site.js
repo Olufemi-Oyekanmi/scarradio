@@ -353,15 +353,15 @@
     words.forEach(function (w) { var e = document.createElement('span'); e.textContent = w; h.append(e, ' '); });
     letters();
   }
-  function start() { if (season === 'christmas') christmas(); if (season === 'newyear') newyear(); }
-  start();
+  function dress() { if (season === 'christmas') christmas(); if (season === 'newyear') newyear(); }
+  dress();
 
   /* The season changes by itself at midnight, without stopping the radio */
   function turnover() {
     var next = window.scarSeason(); if (next === season) return;
     if (season === 'christmas' && $('#snow')) $('#snow').remove();
     if (season === 'newyear') { $('#launch').hidden = true; headline(['Hear.', 'Feel.', 'Scar.']); }
-    season = next; root.setAttribute('data-season', season); start();
+    season = next; root.setAttribute('data-season', season); dress();
   }
   (function midnight() {
     var d = new Date(), t = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
