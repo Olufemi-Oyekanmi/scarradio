@@ -1,0 +1,11 @@
+{
+  "name": "thescarradio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-site": "node scripts/prepare-site.mjs",
+    "db:setup": "wrangler d1 execute scarradio-metrics --remote --file=./schema.sql",
+    "deploy": "node scripts/prepare-site.mjs && wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}

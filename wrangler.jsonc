@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "thescarradio",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/hit", "/metrics", "/metrics/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "scarradio-metrics",
+      "database_id": "PASTE_DATABASE_ID_HERE"
+    }
+  ],
+  "vars": {
+    // Both stay blank until step 5 of the README. /metrics is locked until they are set.
+    "TEAM_DOMAIN": "",
+    "POLICY_AUD": "",
+    // How long visits are kept, in days.
+    "RETENTION_DAYS": "395"
+  },
+  // Daily clean-up of old visits.
+  "triggers": { "crons": ["17 3 * * *"] }
+}

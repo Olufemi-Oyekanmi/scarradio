@@ -1,0 +1,9 @@
+.htaccess
+.DS_Store
+**/.DS_Store
+__MACOSX
+cgi-bin
+error_log
+*.php
+*.zip
+.git

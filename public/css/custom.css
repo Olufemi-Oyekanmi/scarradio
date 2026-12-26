@@ -1,0 +1,354 @@
+html{
+    scroll-behavior: smooth;
+}
+a{transition: all 0.2s linear;}
+.sticky {
+position: fixed;
+top: 0;
+width: 100%;
+}
+
+.sticky + .content {
+padding-top: 60px;
+}
+.qt-mobile-menu, .qt-menu-social a, .qt-menubar-top a {
+    color: rgba(255, 255, 255, 1);
+}
+.qt-menubar-top {
+    background-color: #890901;
+}
+
+
+/* .nav-items:hover {
+    background-color: #5fff00 !important
+} */
+
+
+
+/* .scar-image {
+    height: 480px;
+} */
+
+.qt-pageheader .qt-header-bg{
+    opacity: 1;
+}
+
+#pot {
+    bottom: 15%;
+    position: absolute;
+    -webkit-animation: linear ease-in;
+    -webkit-animation-name: run;
+    -webkit-animation-duration: 5s;
+  }
+  @-webkit-keyframes run {
+    0% {
+      left: 0;
+    }
+    50% {
+      left: 100%;
+    }
+    100% {
+      left: 0;    
+    }
+}
+
+.qt-secondary, .qt-btn-secondary, .btn-secondary, .qt-side-nav li li a, .slick-slider .slick-arrow::after, .slick-slider .slick-dots li.slick-active button {
+    background-color: #5d64ae !important;
+}
+
+.sm2-360ui .sm2_playing{
+    background-color: #5fff00
+
+}
+
+@-webkit-keyframes fade-in{
+    from{
+        opacity:1;
+        top:0px;
+    }
+    to{
+        opacity:0;
+        top:-5px;
+    }
+}
+
+
+  
+
+.sentence {
+    display: inline-block;
+    overflow: hidden;
+    height: 2em;
+    vertical-align: top;
+  }
+  
+  .sentence p {
+    display: inline-block;
+  }
+  
+  .slidingVertical {
+    display: inline-block;
+    vertical-align: text-top;
+  }
+  
+  .slidingVertical span {
+    display: block;
+    height: 40px;
+    margin-bottom: -40px;
+    overflow: hidden;
+  }
+  
+  .slidingVertical span {
+    animation: elements 20s infinite linear;
+    opacity: 0;
+    max-width: 10px;  
+  }
+ 
+  
+  .slidingVertical span {
+    animation: elements 20s infinite linear;
+    opacity: 0;
+    max-width: 10px;
+  } 
+
+  .slidingVertical span {
+    display: block;
+    height: 40px;
+    margin-bottom: -40px;
+    overflow: hidden;
+  }
+  
+  .slidingVertical span:nth-child(1) {   animation-delay: 0s;  } 
+  .slidingVertical span:nth-child(2) {   animation-delay: 3s;  } 
+  .slidingVertical span:nth-child(3) {   animation-delay: 6s;  } 
+  .slidingVertical span:nth-child(4) {   animation-delay: 9s;  }
+  .slidingVertical span:nth-child(5) {   animation-delay: 12s;  }
+ 
+  
+  @keyframes elements {
+    0% {
+       opacity: 0;
+       max-width: 10px;  
+    }
+    
+    6%, 9% {
+       opacity: 1;
+       max-width: 400px; 
+    }
+    
+    12%, 100% {
+       opacity: 0;
+       max-width: 400px;
+    }
+  }
+
+  .fade-in {
+	animation: fadeIn 2s;
+  	opacity: 1;
+}
+
+@keyframes fadeIn {
+  from {
+  	opacity: 0;
+  }
+  to {
+ 	opacity: 1;
+  }
+}
+  
+.qt-footer-widgets {
+    padding:0px
+}
+
+.validate{
+    color: black;
+    padding: 20px;
+}
+
+
+@import url('https://fonts.googleapis.com/css?family=Montserrat');
+/* body {
+  background-color: #111;
+} */
+
+.title {
+  font-family: "Montserrat";
+  text-align: center;
+  color: #FFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 20vh;
+  letter-spacing: 1px;
+  background-color: black;
+}
+
+h1 {
+  background-image: url(https://media.giphy.com/media/l41lHDSvmwnQGDUD6/giphy.gif);
+  background-size: cover;
+  color: transparent;
+  -moz-background-clip: text;
+  -webkit-background-clip: text;
+  text-transform: uppercase;
+  font-size: 120px;
+  line-height: .75;
+  margin: 10px 0;
+}
+/* styling my button */
+#main-header-scar{
+    animation: color-change 4s infinite;
+  }
+  
+  @keyframes color-change {
+    0% { color: red; }
+    50% { color: blue; }
+    100% { color: red; }
+  }
+
+  @keyframes flickerAnimation {
+    0%   { opacity:1; }
+    50%  { opacity:0; }
+    100% { opacity:1; }
+  }
+  @-o-keyframes flickerAnimation{
+    0%   { opacity:1; }
+    50%  { opacity:0; }
+    100% { opacity:1; }
+  }
+  @-moz-keyframes flickerAnimation{
+    0%   { opacity:1; }
+    50%  { opacity:0; }
+    100% { opacity:1; }
+  }
+  @-webkit-keyframes flickerAnimation{
+    0%   { opacity:1; }
+    50%  { opacity:0; }
+    100% { opacity:1; }
+  }
+  .animate-flicker {
+     -webkit-animation: flickerAnimation 5s infinite;
+     -moz-animation: flickerAnimation 5s infinite;
+     -o-animation: flickerAnimation 5s infinite;
+      animation: flickerAnimation 5s infinite;
+  }
+
+  .face:hover {
+    animation: shake 0.82s cubic-bezier(.36,.07,.19,.97) both;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+  
+  @keyframes shake {
+    10%, 90% {
+      transform: translate3d(-1px, 0, 0);
+    }
+    
+    20%, 80% {
+      transform: translate3d(2px, 0, 0);
+    }
+  
+    30%, 50%, 70% {
+      transform: translate3d(-4px, 0, 0);
+    }
+  
+    40%, 60% {
+      transform: translate3d(4px, 0, 0);
+    }
+  }
+  
+   .qt-desktopmenu a{
+       background-color: #030303;
+   }
+  
+  .qt-content-primary-dark, .qt-menubar, .qt-mobile-menu, .qt-desktopmenu a, .qt-caption-small span, .qt-caption-med span {
+    background-color: #030303;
+}
+
+.input-field{
+    padding:5px;
+}
+
+@media only screen and (max-width: 600px) {
+  #the-scar {
+    font-size: 50px;
+  }
+  #weekly{
+      
+      font-size: 15px;
+  
+  }
+  #qtradiotitle{
+   font-size: 52px !important;
+  }
+}
+
+.sm2-timing{
+    display:none;
+}
+.snow1, .snow2, .snow3{
+    background: url(https://designshack.net/tutorialexamples/letitsnow/snow.png);
+}
+.snow1 {
+	background-repeat: repeat;
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	top: 0;
+	left: 0;
+	animation: snowOne 10s infinite linear;
+}
+.snow2 {
+	background-repeat: repeat;
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	top: 0;
+	left: 0;
+	animation: snowTwo 10s infinite linear;
+	background-size: 30%;
+	filter: blur(1px);
+}
+.snow3 {
+	background-repeat: repeat;
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	top: 0;
+	left: 0;
+	animation: snowThree 10s infinite linear;
+	background-size: 100%;
+	filter: blur(2px);
+}
+
+@keyframes snowOne{
+	0%
+	{
+		background-position: 0px 0px;
+	}
+	100%
+	{
+		background-position: 100px 650px;
+	}
+}
+@keyframes snowTwo{
+	0%
+	{
+		background-position: 0px -100px;
+	}
+	100%
+	{
+		background-position: 0px 750px;
+	}
+}
+@keyframes snowThree{
+	0%
+	{
+		background-position: 0px 100px;
+	}
+	100%
+	{
+		background-position: 300px 750px;
+	}
+}
