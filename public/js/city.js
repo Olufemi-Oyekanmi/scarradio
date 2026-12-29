@@ -27,12 +27,12 @@ window.scarCity = function (o) {
     while (x < w + 40) { var fw = 26 + r() * 44, wave = .5 + .5 * Math.sin(x / 105 + 1); t.far.push({ x: x, w: fw, h: 50 + wave * 95 + r() * 55, cap: r() }); x += fw - 1; }
     var right = tall ? w * .985 : w - 26; t.mast = tall ? w * .86 : w - 170;
     t.b1 = tall ? w * .04 : Math.max(w * .36, w - 1010); t.b2 = tall ? w * .42 : Math.max(w * .56, w - 700);
-    var signAt = tall ? w * .42 : Math.max(t.b2 + 60, w - 470), signed = false;
+    var signAt = tall ? w * .42 : Math.min(Math.max(t.b2 + 60, w - 470), t.mast - 252), signed = false;
     x = -30;
     while (x < right + 60) {
       if (x > t.b1 - 14 && x < t.b2 - 10) { x = t.b2 + 4; continue; }
       if (x > t.mast - 34 && x < t.mast + 30) { x = t.mast + 32; continue; }
-      var bw = 44 + r() * 46, big = !signed && x + 10 > signAt; if (big) { bw = 128; signed = true; }
+      var bw = 44 + r() * 46, big = !signed && x + 10 > signAt && x >= t.b2; if (big) { bw = 128; signed = true; }
       if (x < t.b1 && x + bw > t.b1 - 12) bw = t.b1 - 12 - x; if (x < t.mast && x + bw > t.mast - 32) bw = t.mast - 32 - x; if (bw < 26) { x += bw + 1; continue; }
       var left = x < t.b1, h = left ? 64 + r() * 88 : 120 + r() * 165; if (big) h = tall ? 128 : 172;
       var b = { x: x, w: bw, h: h, c: (left && !tall ? DEEP : BRIGHT)[Math.floor(r() * (left && !tall ? DEEP.length : BRIGHT.length))], s: big ? 0 : Math.floor(r() * 7), g: Math.floor(r() * 4), big: big, win: [] };
