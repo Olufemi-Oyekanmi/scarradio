@@ -95,10 +95,16 @@ window.scarCity = function (o) {
     town.lamps.forEach(function (l) { g.fillStyle = steel; g.fillRect(l * u, base - 27 * u, 1.6 * u, 21 * u); if (L.night > .15) { var lg = g.createRadialGradient(l * u, base - 28 * u, 0, l * u, base - 28 * u, 17 * u); lg.addColorStop(0, css('#ffdf9a', .75 * L.night)); lg.addColorStop(1, css('#ffb84a', 0)); g.fillStyle = lg; g.fillRect((l - 18) * u, base - 46 * u, 36 * u, 39 * u); g.fillStyle = '#fff3cf'; g.beginPath(); g.arc(l * u + u, base - 28 * u, 2.2 * u, 0, 7); g.fill(); } });
     var leaf = css(mix(mix('#14663f', '#3a1a2a', L.gold * .75), '#080416', L.night * .95)); town.palms.forEach(function (p) { palm(g, p, leaf); });
     /* Billboard frame */
-    var b = town.sign; if (b) { var bw = 122 * u, bh = 50 * u, bx = (b.x + 3) * u, by = base - b.h * u - bh - 12 * u; g.fillStyle = css(mix('#33213a', '#0a0514', L.night)); [.2, .5, .8].forEach(function (p) { g.fillRect(bx + bw * p, by + bh, 2.4 * u, 13 * u); }); g.fillRect(bx - 3 * u, by - 3 * u, bw + 6 * u, bh + 6 * u); g.fillStyle = '#0a0208'; g.fillRect(bx, by, bw, bh); L.sign = [bx, by, bw, bh]; }
+    var b = town.sign; if (b) { var bw = 88 * u, bh = 90 * u, bx = (b.x + b.w / 2 - 44) * u, by = base - b.h * u - bh - 12 * u; g.fillStyle = css(mix('#33213a', '#0a0514', L.night)); [.2, .5, .8].forEach(function (p) { g.fillRect(bx + bw * p, by + bh, 2.4 * u, 13 * u); }); g.fillRect(bx - 3 * u, by - 3 * u, bw + 6 * u, bh + 6 * u); g.fillStyle = '#0a0208'; g.fillRect(bx, by, bw, bh); L.sign = [bx, by, bw, bh]; }
     L.deck = deck; L.x1 = x1 - 24 * u; L.x2 = x2 + 24 * u; return L;
   }
 
+  /* The billboard shows the real logo, read from the one in the header */
+  var logo = { bars: [], marks: [] }, art = document.querySelector('.logo-art');
+  if (art) {
+    art.querySelectorAll('rect').forEach(function (e, n) { var a = function (k) { return +e.getAttribute(k); }; logo.bars.push({ x: a('x'), y: a('y'), w: a('width'), h: a('height'), c: e.getAttribute('fill'), v: 1.6 + (n * 7 % 11) / 6 }); });
+    art.querySelectorAll('path').forEach(function (e) { logo.marks.push({ p: new Path2D(e.getAttribute('d')), c: e.getAttribute('fill') }); });
+  }
   var L, cars = [], clouds = [], stars = [], birds = [], boat = .2, tick = 0, mouse = 0, drift = 0, rs = seeded(991);
   for (var i = 0; i < 90; i++) stars.push([rs(), rs(), .6 + rs() * 1.2, rs() * 6]);
   for (i = 0; i < 7; i++) clouds.push({ x: rs(), y: .06 + rs() * .5, s: .6 + rs() * .9, v: .0016 + rs() * .003, p: [rs(), rs(), rs()] });
@@ -138,8 +144,11 @@ window.scarCity = function (o) {
     g.save(); g.translate(-drift * 14, 0);
     cars.forEach(function (c) { c.x += c.v * dt; if (c.x > 1.03) c.x = -.03; if (c.x < -.03) c.x = 1.03; }); g.save(); g.beginPath(); g.rect(L.x1, 0, L.x2 - L.x1, line); g.clip(); cars.forEach(function (c) { if (c.v < 0) vehicle(g, c, L); }); cars.forEach(function (c) { if (c.v > 0) vehicle(g, c, L); }); g.restore();
     /* Billboard */
-    if (L.sign) { var q = L.sign, B = ['#d9472b', '#e8b71f', '#7a7fd6', '#e0402c', '#fc8811']; for (k = 0; k < 9; k++) { var bh = q[3] * .7 * (on ? .3 + .7 * Math.abs(Math.sin(s * (2.2 + k * .37) + k * 1.7)) : .25 + .3 * Math.abs(Math.sin(k * 1.9 + s * .5))); g.fillStyle = B[k % 5]; g.fillRect(q[0] + (6 + k * 3.7) * u, q[1] + (q[3] - bh) / 2, 2.5 * u, bh); }
-      g.textBaseline = 'middle'; g.textAlign = 'center'; var cx = q[0] + 81 * u; if (on) { g.fillStyle = '#ff3b2a'; g.shadowColor = '#ff3b2a'; g.shadowBlur = 14 * u; g.font = '900 ' + 20 * u + 'px Archivo,Arial'; g.fillText('ON AIR', cx, q[1] + q[3] / 2 + u, 74 * u); g.shadowBlur = 0; } else { g.fillStyle = '#fff'; g.font = '900 ' + 15 * u + 'px Archivo,Arial'; g.fillText('THE SCAR', cx, q[1] + q[3] * .36, 74 * u); g.fillText('RADIO', cx, q[1] + q[3] * .69, 74 * u); } }
+    if (L.sign && logo.bars.length) {
+      var q = L.sign, z = 82 * u / 1317; g.save(); g.translate(q[0] + (q[2] - 1225 * z) / 2, q[1] + (q[3] - 1317 * z) / 2); g.scale(z, z);
+      logo.bars.forEach(function (b, n) { var k = calm ? 1 : on ? .52 + .52 * Math.abs(Math.sin(s * b.v * 1.5 + n)) : .84 + .16 * Math.sin(s * b.v * .6 + n), bh = b.h * k; g.fillStyle = b.c; g.fillRect(b.x, b.y + (b.h - bh) / 2, b.w, bh); });
+      logo.marks.forEach(function (m) { g.fillStyle = m.c; g.fill(m.p, 'evenodd'); }); g.restore();
+    }
     g.restore();
     /* Water: the scene upside down, broken by ripples */
     var D = h - line, deep = mix(mix(L.sky[0], '#041a3c', .55), '#07031a', .75 * L.night), top = mix(mix(L.sky[3], L.sky[1], .55), deep, .45), q2 = g.createLinearGradient(0, line, 0, tall ? line + D * .55 : h); q2.addColorStop(0, css(top)); q2.addColorStop(1, css(deep)); g.fillStyle = q2; g.fillRect(0, line, w, D);

@@ -271,7 +271,7 @@
       still(); addEventListener('resize', still); setInterval(still, 300000);
     };
     if (window.scarCity) return go();
-    var s = document.createElement('script'); s.src = '/js/city.js?v=2027-13'; s.onload = go; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = '/js/city.js?v=2027-14'; s.onload = go; document.head.appendChild(s);
   }
 
   function christmas() {
