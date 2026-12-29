@@ -253,11 +253,25 @@
     var mine = season;
     var g = canvas.getContext('2d'), w, h, last = 0, seen = true, id = 0;
     function size() { w = canvas.clientWidth; h = canvas.clientHeight; var r = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(3.6e6 / (w * h || 1))); canvas.width = w * r; canvas.height = h * r; g.setTransform(r, 0, 0, r, 0, 0); }
-    function run(t) { id = 0; var dt = Math.min(.05, (t - last) / 1000 || .016); last = t; step(g, w, h, dt, t); go(); }
+    function run(t) { id = 0; var dt = Math.min(.05, (t - last) / 1000 || .016); last = t; if (season === mine && w && h) step(g, w, h, dt, t); go(); }
     function go() { if (!id && seen && !document.hidden && season === mine) id = requestAnimationFrame(run); }
     size(); addEventListener('resize', size); document.addEventListener('visibilitychange', go);
     if (area && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; go(); }).observe(area);
     go();
+  }
+
+  /* Everyday: the living city, drawn by city.js */
+  function city() {
+    var cv = $('#city'); if (!cv) return;
+    var go = function () {
+      if (season !== 'everyday') return;
+      var step = window.scarCity({ canvas: cv, hero: $('.hero'), calm: calm, words: function () { return $('#headline').offsetTop; }, water: function () { return $('#signal').clientHeight; }, playing: function () { return document.body.classList.contains('is-playing'); } });
+      if (!calm) { loop(cv, step, $('.hero')); if ('ResizeObserver' in window) new ResizeObserver(function () { dispatchEvent(new Event('resize')); }).observe(cv); return; }
+      var still = function () { if (season !== 'everyday') return; var d = Math.min(2, devicePixelRatio || 1), g = cv.getContext('2d'); cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; g.setTransform(d, 0, 0, d, 0, 0); step(g, cv.clientWidth, cv.clientHeight, 0, 4000); };
+      still(); addEventListener('resize', still); setInterval(still, 300000);
+    };
+    if (window.scarCity) return go();
+    var s = document.createElement('script'); s.src = '/js/city.js?v=2027-12'; s.onload = go; document.head.appendChild(s);
   }
 
   function christmas() {
@@ -353,7 +367,7 @@
     words.forEach(function (w) { var e = document.createElement('span'); e.textContent = w; h.append(e, ' '); });
     letters();
   }
-  function dress() { if (season === 'christmas') christmas(); if (season === 'newyear') newyear(); }
+  function dress() { if (season === 'christmas') christmas(); if (season === 'newyear') newyear(); if (season === 'everyday') city(); }
   dress();
 
   /* The season changes by itself at midnight, without stopping the radio */
